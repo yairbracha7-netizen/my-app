@@ -1,0 +1,77 @@
+// Prisma schema - HVAC Manager
+// PostgreSQL (Neon)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  name      String?
+  password  String
+  isAdmin   Boolean    @default(false)
+  createdAt DateTime   @default(now())
+  jobs      Job[]
+  suppliers Supplier[]
+}
+
+model Job {
+  id             String    @id @default(cuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name           String
+  income         Float     @default(0)
+  month          String // פורמט YYYY-MM
+  noVat          Boolean   @default(false)
+  startDate      String? // ISO date (YYYY-MM-DD) או null
+  endDate        String?
+  startDateParts Json? // { day, month, year } - חלקים חלקיים
+  endDateParts   Json?
+  createdAt      DateTime  @default(now())
+  expenses       Expense[]
+
+  @@index([userId])
+}
+
+model Expense {
+  id            String   @id @default(cuid())
+  jobId         String
+  job           Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  name          String
+  type          String   @default("fixed") // 'fixed' | 'per-meter'
+  amount        Float    @default(0)
+  pricePerMeter Float    @default(0)
+  meters        Float    @default(0)
+  createdAt     DateTime @default(now())
+
+  @@index([jobId])
+}
+
+model Supplier {
+  id        String         @id @default(cuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  balance   Float          @default(0)
+  createdAt DateTime       @default(now())
+  items     SupplierItem[]
+
+  @@index([userId])
+}
+
+model SupplierItem {
+  id         String   @id @default(cuid())
+  supplierId String
+  supplier   Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  name       String
+  price      Float    @default(0)
+  createdAt  DateTime @default(now())
+
+  @@index([supplierId])
+}

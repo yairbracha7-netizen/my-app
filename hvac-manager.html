@@ -1,0 +1,4139 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>מערכת ניהול עבודות - טכנאי מזגנים</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :root {
+    --primary-dark: #0d2847;
+    --primary: #1e4d8b;
+    --primary-light: #4a90e2;
+    --accent: #00d4ff;
+    --accent-soft: #7ee8fa;
+    --bg-light: #f0f7ff;
+    --white: #ffffff;
+    --text-dark: #1a2b3c;
+    --text-muted: #64748b;
+    --success: #10b981;
+    --success-light: #34d399;
+    --warning: #f59e0b;
+    --warning-light: #fbbf24;
+    --danger: #ef4444;
+    --danger-light: #f87171;
+    --shadow-sm: 0 2px 8px rgba(13, 40, 71, 0.08);
+    --shadow-md: 0 8px 24px rgba(13, 40, 71, 0.12);
+    --shadow-lg: 0 20px 50px rgba(13, 40, 71, 0.18);
+    --shadow-xl: 0 30px 80px rgba(13, 40, 71, 0.25);
+  }
+
+  html, body {
+    font-family: 'Segoe UI', 'Heebo', 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #e0eaff 0%, #f0f7ff 50%, #e6f9ff 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(74, 144, 226, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+    animation: float 20s ease-in-out infinite;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -30%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+    animation: float 25s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -30px) scale(1.1); }
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    border-radius: 24px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    color: var(--white);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '❄️';
+    position: absolute;
+    bottom: -20px;
+    left: 20px;
+    font-size: 120px;
+    opacity: 0.08;
+    transform: rotate(-15deg);
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .header-text h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+  }
+
+  .header-text p {
+    font-size: 14px;
+    opacity: 0.85;
+    font-weight: 400;
+  }
+
+  .header-icon {
+    font-size: 48px;
+    filter: drop-shadow(0 4px 12px rgba(0, 212, 255, 0.5));
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  .back-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    color: var(--white);
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 22px;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .back-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateX(4px);
+  }
+
+  /* ===== COLLAPSIBLE SECTIONS ===== */
+  .collapsible .collapsible-header {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition: opacity 0.2s ease;
+  }
+
+  .collapsible .collapsible-header:hover {
+    opacity: 0.85;
+  }
+
+  .collapsible .collapse-arrow {
+    margin-right: auto;
+    font-size: 11px;
+    color: var(--text-muted);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    background: rgba(74, 144, 226, 0.1);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* כאשר יש collapsible-summary - לא צריך margin-right: auto על החץ */
+  .collapsible-summary ~ .collapse-arrow {
+    margin-right: 4px;
+  }
+
+  /* בטל מרווחים מיותרים בכותרת כאשר מקופל */
+  .collapsible.collapsed .collapsible-header {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .collapsible.collapsed .collapse-arrow {
+    transform: rotate(-90deg);
+  }
+
+  .collapsible .collapsible-content {
+    max-height: 5000px;
+    opacity: 1;
+    transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, margin 0.3s ease, padding 0.3s ease;
+    overflow: hidden;
+  }
+
+  .collapsible.collapsed .collapsible-content {
+    max-height: 0;
+    opacity: 0;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .collapsible.collapsed {
+    padding-bottom: 14px !important;
+  }
+
+  .collapsible.collapsed .section-title {
+    margin-bottom: 0 !important;
+  }
+
+  .collapsible-summary {
+    margin-right: auto;
+    margin-left: 4px;
+    background: rgba(74, 144, 226, 0.1);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+  }
+
+  .collapsible:not(.collapsed) .collapsible-summary {
+    opacity: 0.6;
+  }
+
+  .collapsible-summary.positive {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success);
+  }
+
+  .collapsible-summary.negative {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--danger);
+  }
+
+  .summary-section.collapsible .collapsible-summary {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--white);
+  }
+
+  .summary-section.collapsible .collapse-arrow {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--white);
+  }
+
+  .tax-section.collapsible .collapse-arrow {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--warning);
+  }
+
+  /* Stats wrapper (collapsible stats grid) */
+  .stats-wrapper {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(74, 144, 226, 0.08);
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .stats-wrapper-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 4px;
+  }
+
+  .stats-wrapper-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .stats-wrapper-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    background: var(--bg-light);
+    padding: 3px 9px;
+    border-radius: 8px;
+  }
+
+  .stats-wrapper .stats-bar {
+    margin-bottom: 0;
+  }
+
+  /* ===== DATES SECTION ===== */
+  .dates-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .date-field {
+    background: linear-gradient(135deg, var(--bg-light) 0%, #ffffff 100%);
+    border-radius: 14px;
+    padding: 14px;
+    border: 1.5px solid rgba(74, 144, 226, 0.15);
+    transition: all 0.25s ease;
+  }
+
+  .date-field:hover {
+    border-color: var(--primary-light);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .date-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .date-selectors {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 6px;
+  }
+
+  .date-select {
+    background: var(--white);
+    border: 1.5px solid rgba(74, 144, 226, 0.2);
+    border-radius: 10px;
+    padding: 9px 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    cursor: pointer;
+    direction: rtl;
+    text-align: center;
+    text-align-last: center;
+    transition: all 0.2s ease;
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--primary-light) 50%),
+                      linear-gradient(135deg, var(--primary-light) 50%, transparent 50%);
+    background-position: calc(8px) calc(50% - 2px),
+                         calc(13px) calc(50% - 2px);
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-left: 24px;
+  }
+
+  .date-select:hover {
+    border-color: var(--primary-light);
+    background-color: var(--bg-light);
+  }
+
+  .date-select:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+    background-color: var(--white);
+  }
+
+  .date-pretty-row {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .date-pretty {
+    flex: 1;
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 700;
+    text-align: center;
+    background: rgba(74, 144, 226, 0.08);
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(74, 144, 226, 0.15);
+  }
+
+  .date-clear-btn {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: var(--danger);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .date-clear-btn:hover {
+    background: var(--danger);
+    color: var(--white);
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 600px) {
+    .dates-grid {
+      grid-template-columns: 1fr;
+    }
+    .date-selectors {
+      grid-template-columns: 1fr 1.3fr 1fr;
+    }
+    .date-select {
+      font-size: 13px;
+      padding: 10px 8px;
+    }
+  }
+
+  .dates-duration {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(74, 144, 226, 0.08) 100%);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--primary-dark);
+    text-align: center;
+    border: 1px dashed rgba(0, 212, 255, 0.3);
+  }
+
+  /* ===== JOB DATE RANGE (on card) ===== */
+  .job-date-range {
+    background: rgba(74, 144, 226, 0.06);
+    border-radius: 10px;
+    padding: 6px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    border: 1px solid rgba(74, 144, 226, 0.12);
+  }
+
+  .job-date-icon {
+    font-size: 13px;
+  }
+
+  /* TAB BAR */
+  .tab-bar {
+    display: flex;
+    gap: 8px;
+    background: var(--white);
+    border-radius: 18px;
+    padding: 6px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(74, 144, 226, 0.08);
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+  }
+
+  .tab:hover:not(.active) {
+    background: rgba(74, 144, 226, 0.08);
+    color: var(--primary);
+  }
+
+  .tab.active {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(30, 77, 139, 0.3);
+  }
+
+  .tab-icon {
+    font-size: 18px;
+  }
+
+  .tab-badge {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 20px;
+  }
+
+  .tab:not(.active) .tab-badge {
+    background: var(--accent);
+    color: var(--white);
+  }
+
+  /* TAX SECTION */
+  .tax-section {
+    background: linear-gradient(135deg, #fef3c7 0%, #ffffff 100%);
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tax-section::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .tax-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tax-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .tax-header-text {
+    flex: 1;
+  }
+
+  .tax-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 3px;
+  }
+
+  .tax-subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .tax-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tax-item {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.15);
+  }
+
+  .tax-item-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+  }
+
+  .tax-item-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .tax-item-value {
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .tax-item-value.income-tax { color: var(--danger); }
+  .tax-item-value.bl-tax { color: var(--warning); }
+
+  .tax-total-row {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: var(--white);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 12px rgba(13, 40, 71, 0.2);
+  }
+
+  .tax-total-label {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .tax-total-value {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent-soft);
+  }
+
+  .tax-note-small {
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    font-weight: 500;
+    padding: 8px 12px;
+    background: rgba(245, 158, 11, 0.08);
+    border-radius: 10px;
+    border-right: 3px solid var(--warning);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SUPPLIER CARDS */
+  .supplier-card {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+    animation: cardEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    border: 1px solid rgba(74, 144, 226, 0.06);
+  }
+
+  .supplier-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--balance-color, var(--primary));
+    transition: width 0.3s ease;
+  }
+
+  .supplier-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .supplier-card:hover::before { width: 10px; }
+
+  .supplier-card.balance-credit {
+    --balance-color: var(--success);
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  }
+
+  .supplier-card.balance-debt {
+    --balance-color: var(--danger);
+    background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
+  }
+
+  .supplier-card.balance-zero {
+    --balance-color: var(--text-muted);
+  }
+
+  /* BALANCE SECTION (supplier detail) */
+  .balance-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .balance-section.credit {
+    background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  .balance-section.debt {
+    background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+  }
+
+  .balance-display {
+    text-align: center;
+    padding: 18px 12px;
+    margin-bottom: 16px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    border: 1px dashed rgba(74, 144, 226, 0.2);
+  }
+
+  .balance-amount {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    transition: all 0.3s ease;
+    letter-spacing: -1px;
+  }
+
+  .balance-amount.credit { color: var(--success); }
+  .balance-amount.debt { color: var(--danger); }
+  .balance-amount.zero { color: var(--text-muted); }
+
+  .balance-status {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .balance-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .balance-btn {
+    padding: 12px 8px;
+    border-radius: 12px;
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .balance-btn span:first-child { font-size: 18px; }
+
+  .credit-btn {
+    background: linear-gradient(135deg, var(--success) 0%, var(--success-light) 100%);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  }
+
+  .credit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+  }
+
+  .debt-btn {
+    background: linear-gradient(135deg, var(--danger) 0%, var(--danger-light) 100%);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+  }
+
+  .debt-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+  }
+
+  .edit-btn {
+    background: var(--bg-light);
+    color: var(--primary-dark);
+    border: 1.5px solid rgba(74, 144, 226, 0.2);
+  }
+
+  .edit-btn:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+    border-color: var(--primary-light);
+  }
+
+  /* TODAY DOT (month pill) */
+  .today-dot {
+    color: var(--accent);
+    font-size: 8px;
+    animation: pulseDot 2s ease-in-out infinite;
+    line-height: 1;
+  }
+
+  .month-pill.active .today-dot {
+    color: var(--accent-soft);
+  }
+
+  .month-pill.is-today {
+    border-color: rgba(0, 212, 255, 0.3);
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  /* MONTH SELECTOR */
+  .month-selector-wrapper {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(74, 144, 226, 0.08);
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+  }
+
+  .month-selector-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .month-selector-icon {
+    font-size: 18px;
+  }
+
+  .month-selector-current {
+    margin-right: auto;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: var(--white);
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .month-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0 6px;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+  }
+
+  .month-pills::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .month-pills::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .month-pills::-webkit-scrollbar-thumb {
+    background: rgba(74, 144, 226, 0.3);
+    border-radius: 4px;
+  }
+
+  .month-pill {
+    flex-shrink: 0;
+    background: var(--bg-light);
+    border: 1.5px solid transparent;
+    color: var(--text-muted);
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .month-pill:hover:not(.active) {
+    background: rgba(74, 144, 226, 0.12);
+    color: var(--primary);
+    transform: translateY(-1px);
+  }
+
+  .month-pill.active {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(30, 77, 139, 0.3);
+    transform: translateY(-1px);
+  }
+
+  /* VAT TOGGLE BAR (in detail view) */
+  .vat-toggle-bar {
+    margin-bottom: 14px;
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .vat-toggle-btn {
+    width: 100%;
+    background: var(--white);
+    border: 2px solid rgba(74, 144, 226, 0.15);
+    border-radius: 18px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-sm);
+    font-family: inherit;
+    direction: rtl;
+  }
+
+  .vat-toggle-btn:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .vat-toggle-btn.active {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
+    border-color: var(--warning);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
+  }
+
+  .vat-toggle-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .vat-toggle-btn.active .vat-toggle-icon {
+    animation: pulseScale 0.5s ease;
+  }
+
+  .vat-toggle-text {
+    flex: 1;
+    text-align: right;
+  }
+
+  .vat-toggle-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+  }
+
+  .vat-toggle-btn.active .vat-toggle-title {
+    color: var(--warning);
+  }
+
+  .vat-toggle-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .vat-toggle-switch {
+    width: 46px;
+    height: 26px;
+    background: rgba(13, 40, 71, 0.15);
+    border-radius: 14px;
+    position: relative;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .vat-toggle-switch.on {
+    background: linear-gradient(135deg, var(--warning) 0%, var(--warning-light) 100%);
+  }
+
+  .vat-toggle-knob {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 20px;
+    height: 20px;
+    background: var(--white);
+    border-radius: 50%;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .vat-toggle-switch.on .vat-toggle-knob {
+    right: 23px;
+  }
+
+  /* NO-VAT BADGE on job card */
+  .no-vat-badge {
+    background: linear-gradient(135deg, var(--warning) 0%, var(--warning-light) 100%);
+    color: var(--white);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+  }
+
+  /* JOB NET ROW (on card) */
+  .job-net-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0%, rgba(74, 144, 226, 0.04) 100%);
+    border-radius: 12px;
+    border: 1px solid rgba(16, 185, 129, 0.12);
+  }
+
+  .job-net-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+
+  .job-net-icon {
+    font-size: 14px;
+  }
+
+  .job-net-label {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .job-net-value {
+    font-weight: 800;
+    margin-right: auto;
+  }
+
+  .job-net-value.vat {
+    color: var(--warning);
+  }
+
+  .job-net-value.net {
+    color: var(--success);
+  }
+
+  .job-net-value.net.negative {
+    color: var(--danger);
+  }
+
+  /* JOB MONTH BAR (in detail view) */
+  .job-month-bar {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(74, 144, 226, 0.08);
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .job-month-icon {
+    font-size: 18px;
+  }
+
+  .job-month-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .job-month-select {
+    margin-right: auto;
+    background: var(--bg-light);
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    direction: rtl;
+  }
+
+  .job-month-select:focus,
+  .job-month-select:hover {
+    outline: none;
+    background: var(--white);
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+
+  .stat-card-wide {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  }
+
+  .stat-value.vat {
+    color: var(--warning);
+  }
+
+  .stat-card {
+    background: var(--white);
+    padding: 18px 14px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(74, 144, 226, 0.08);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .stat-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .stat-value.green { color: var(--success); }
+  .stat-value.blue { color: var(--primary-light); }
+
+  /* ADD BUTTON */
+  .add-job-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, var(--accent) 100%);
+    background-size: 200% 200%;
+    color: var(--white);
+    border: none;
+    padding: 20px;
+    border-radius: 20px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(30, 77, 139, 0.35);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .add-job-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: right 0.6s ease;
+  }
+
+  .add-job-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(30, 77, 139, 0.45);
+    background-position: 100% 100%;
+  }
+
+  .add-job-btn:hover::before {
+    right: 100%;
+  }
+
+  .add-job-btn:active {
+    transform: translateY(0);
+  }
+
+  .plus-icon {
+    font-size: 22px;
+    font-weight: 300;
+    background: rgba(255, 255, 255, 0.25);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  /* JOB CARDS */
+  .jobs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .job-card {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+    animation: cardEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    border: 1px solid rgba(74, 144, 226, 0.06);
+  }
+
+  .job-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--profit-color, var(--primary));
+    transition: width 0.3s ease;
+  }
+
+  .job-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .job-card:hover::before {
+    width: 10px;
+  }
+
+  .job-card.profit-high {
+    --profit-color: var(--success);
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  }
+
+  .job-card.profit-medium {
+    --profit-color: var(--warning);
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+  }
+
+  .job-card.profit-low {
+    --profit-color: var(--danger);
+    background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
+  }
+
+  .job-card.profit-none {
+    --profit-color: var(--text-muted);
+  }
+
+  .job-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+
+  .job-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .job-name-icon {
+    font-size: 22px;
+  }
+
+  .delete-btn {
+    background: rgba(239, 68, 68, 0.1);
+    border: none;
+    color: var(--danger);
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .delete-btn:hover {
+    background: var(--danger);
+    color: var(--white);
+    transform: rotate(8deg) scale(1.1);
+  }
+
+  .job-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .job-stat {
+    background: rgba(74, 144, 226, 0.05);
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+
+  .job-stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .job-stat-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .job-stat-value.income { color: var(--primary-light); }
+  .job-stat-value.expense { color: var(--danger); }
+
+  .profit-bar-container {
+    background: rgba(74, 144, 226, 0.08);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .profit-bar-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .profit-bar-track {
+    flex: 1;
+    height: 8px;
+    background: rgba(13, 40, 71, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .profit-bar-fill {
+    height: 100%;
+    background: var(--profit-color, var(--primary));
+    border-radius: 10px;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profit-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-200%); }
+  }
+
+  .profit-percent {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--profit-color, var(--primary));
+    min-width: 50px;
+    text-align: left;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    animation: fadeIn 0.6s ease;
+  }
+
+  .empty-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    opacity: 0.4;
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  .empty-text {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+  }
+
+  .empty-subtext {
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  /* JOB DETAIL VIEW */
+  .job-detail {
+    animation: fadeIn 0.4s ease;
+  }
+
+  .job-name-input {
+    width: 100%;
+    background: var(--white);
+    border: 2px solid transparent;
+    border-radius: 18px;
+    padding: 18px 22px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease;
+    font-family: inherit;
+    direction: rtl;
+  }
+
+  .job-name-input:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.15), var(--shadow-md);
+  }
+
+  .section {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 22px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-icon {
+    font-size: 20px;
+  }
+
+  .income-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .income-input {
+    width: 100%;
+    background: linear-gradient(135deg, #f0f7ff 0%, #e6f9ff 100%);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 18px 60px 18px 22px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    transition: all 0.25s ease;
+    font-family: inherit;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .income-input:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.15);
+  }
+
+  .currency-symbol {
+    position: absolute;
+    right: 22px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-light);
+    pointer-events: none;
+  }
+
+  .income-with-vat {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.08) 0%, rgba(74, 144, 226, 0.06) 100%);
+    border: 1.5px dashed rgba(74, 144, 226, 0.3);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .iwv-label {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .iwv-value {
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 18px;
+  }
+
+  .expense-with-vat {
+    margin-top: 6px;
+    padding: 5px 12px;
+    background: rgba(239, 68, 68, 0.05);
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px dashed rgba(239, 68, 68, 0.15);
+  }
+
+  .expense-with-vat strong {
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  /* EXPENSES */
+  .expenses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .expense-item {
+    background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+    border-radius: 14px;
+    padding: 12px 14px;
+    border: 1px solid rgba(239, 68, 68, 0.1);
+    transition: all 0.25s ease;
+    animation: slideRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .expense-item.per-meter {
+    background: linear-gradient(135deg, #fef9e7 0%, #ffffff 100%);
+    border-color: rgba(245, 158, 11, 0.2);
+  }
+
+  .expense-item:hover {
+    transform: translateX(-4px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .expense-main-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .expense-meter-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    border: 1px dashed rgba(245, 158, 11, 0.4);
+    flex-wrap: wrap;
+  }
+
+  .meter-input {
+    width: 70px;
+    background: var(--white);
+    border: 1.5px solid rgba(245, 158, 11, 0.3);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--warning);
+    text-align: center;
+    direction: ltr;
+    transition: all 0.2s ease;
+  }
+
+  .meter-input:focus {
+    outline: none;
+    border-color: var(--warning);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+  }
+
+  .meter-unit {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--warning);
+  }
+
+  .meter-multiply, .meter-equals {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin: 0 2px;
+  }
+
+  .meter-total {
+    margin-right: auto;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--danger);
+    background: rgba(239, 68, 68, 0.1);
+    padding: 4px 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .expense-type-badge {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .expense-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(239, 68, 68, 0.12);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .expense-name-input,
+  .expense-amount-input {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    color: var(--text-dark);
+    transition: all 0.2s ease;
+    border-radius: 8px;
+    padding: 6px 8px;
+    min-width: 0;
+  }
+
+  .expense-name-input {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    direction: rtl;
+    min-width: 60px;
+  }
+
+  .expense-amount-input {
+    width: 95px;
+    flex-shrink: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--danger);
+    text-align: center;
+    direction: ltr;
+    background: rgba(239, 68, 68, 0.06);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    padding: 7px 8px;
+  }
+
+  .expense-name-input:focus,
+  .expense-amount-input:focus {
+    outline: none;
+    background: var(--white);
+    box-shadow: 0 0 0 2px var(--primary-light);
+  }
+
+  .expense-amount-input:focus {
+    background: var(--white);
+    border-color: var(--danger);
+  }
+
+  .expense-currency {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--danger);
+    flex-shrink: 0;
+  }
+
+  /* פריטי מחירון של ספק - גוונים כחולים */
+  .supplier-item-row .expense-amount-input {
+    background: rgba(74, 144, 226, 0.06);
+    border-color: rgba(74, 144, 226, 0.2);
+    color: var(--primary);
+  }
+
+  .supplier-item-row .expense-amount-input:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+  }
+
+  .supplier-item-row .expense-currency {
+    color: var(--primary);
+  }
+
+  .expense-delete {
+    background: transparent;
+    border: none;
+    color: var(--danger);
+    cursor: pointer;
+    font-size: 16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .expense-delete:hover {
+    background: var(--danger);
+    color: var(--white);
+    transform: scale(1.1);
+  }
+
+  .add-expense-btn {
+    width: 100%;
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+    border: 2px dashed rgba(74, 144, 226, 0.4);
+    color: var(--primary);
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+  }
+
+  .add-expense-btn:hover {
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.15) 0%, rgba(0, 212, 255, 0.15) 100%);
+    border-color: var(--primary-light);
+    border-style: solid;
+    transform: translateY(-2px);
+  }
+
+  /* SUMMARY */
+  .summary-section {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .summary-section::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .summary-section .section-title {
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .summary-item {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .summary-item.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .summary-label {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .summary-value {
+    font-size: 22px;
+    font-weight: 800;
+    transition: all 0.4s ease;
+  }
+
+  .summary-value.pulse {
+    animation: pulseScale 0.5s ease;
+  }
+
+  .summary-value.profit-positive { color: var(--success-light); }
+  .summary-value.profit-negative { color: var(--danger-light); }
+
+  .summary-item.vat-item {
+    background: rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.3);
+  }
+
+  .summary-value.vat-value {
+    color: var(--warning-light);
+  }
+
+  .vat-note {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.9;
+    line-height: 1.5;
+    border-right: 3px solid var(--accent);
+  }
+
+  /* PROFIT METER */
+  .profit-meter {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .meter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .meter-label {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+
+  .meter-percent {
+    font-size: 28px;
+    font-weight: 800;
+    transition: all 0.4s ease;
+  }
+
+  .meter-track {
+    height: 14px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+  }
+
+  .meter-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    animation: shimmer 2.5s infinite;
+  }
+
+  .meter-fill.green {
+    background: linear-gradient(90deg, var(--success), var(--success-light));
+  }
+
+  .meter-fill.orange {
+    background: linear-gradient(90deg, var(--warning), var(--warning-light));
+  }
+
+  .meter-fill.red {
+    background: linear-gradient(90deg, var(--danger), var(--danger-light));
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 40, 71, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .modal {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 28px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: var(--shadow-xl);
+    animation: modalIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .modal-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .modal-text {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .modal-input {
+    width: 100%;
+    background: var(--bg-light);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    font-family: inherit;
+    direction: rtl;
+    transition: all 0.2s ease;
+  }
+
+  .modal-input:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    background: var(--white);
+  }
+
+  .modal-input.amount {
+    direction: ltr;
+    text-align: right;
+  }
+
+  .type-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    background: var(--bg-light);
+    padding: 5px;
+    border-radius: 14px;
+  }
+
+  .toggle-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .toggle-btn.active {
+    background: var(--white);
+    color: var(--primary-dark);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .meter-fields-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .meter-calc-display {
+    background: linear-gradient(135deg, var(--bg-light) 0%, #fff 100%);
+    border: 2px dashed rgba(74, 144, 226, 0.3);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .meter-calc-display .calc-label {
+    color: var(--text-muted);
+  }
+
+  .meter-calc-display .calc-value {
+    color: var(--primary-dark);
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .modal-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+  }
+
+  .modal-btn.primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: var(--white);
+    box-shadow: 0 6px 20px rgba(30, 77, 139, 0.3);
+  }
+
+  .modal-btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(30, 77, 139, 0.4);
+  }
+
+  .modal-btn.danger {
+    background: linear-gradient(135deg, var(--danger) 0%, var(--danger-light) 100%);
+    color: var(--white);
+  }
+
+  .modal-btn.danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+  }
+
+  .modal-btn.secondary {
+    background: var(--bg-light);
+    color: var(--text-dark);
+  }
+
+  .modal-btn.secondary:hover {
+    background: #dde7f5;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 14px 24px;
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+    font-weight: 600;
+    font-size: 14px;
+    z-index: 2000;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  .toast.success { background: var(--success); }
+  .toast.error { background: var(--danger); }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes cardEnter {
+    from {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes modalIn {
+    from {
+      opacity: 0;
+      transform: scale(0.85) translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  @keyframes pulseScale {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .app { padding: 14px; }
+    .header { padding: 22px 20px; border-radius: 20px; }
+    .header-text h1 { font-size: 22px; }
+    .header-text p { font-size: 13px; }
+    .header-icon { font-size: 40px; }
+    .stats-bar { gap: 8px; }
+    .stat-card { padding: 14px 8px; border-radius: 14px; }
+    .stat-value { font-size: 16px; }
+    .stat-label { font-size: 10px; }
+    .add-job-btn { padding: 18px; font-size: 16px; border-radius: 18px; }
+    .job-card { padding: 18px; border-radius: 18px; }
+    .job-name { font-size: 16px; }
+    .job-stats { grid-template-columns: 1fr; }
+    .section { padding: 18px; border-radius: 18px; }
+    .income-input { font-size: 18px; padding: 16px 50px 16px 18px; }
+    .summary-value { font-size: 18px; }
+    .meter-percent { font-size: 24px; }
+    .modal { padding: 22px; border-radius: 20px; }
+  }
+
+  @media (min-width: 768px) {
+    .job-stats { grid-template-columns: 1fr 1fr 1fr; }
+    .summary-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* HIDE NUMBER INPUT ARROWS */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ============== STATE ==============
+  const STORAGE_KEY = 'hvac_jobs_v1';
+  const SUPPLIERS_STORAGE_KEY = 'hvac_suppliers_v1';
+  const COLLAPSE_KEY = 'hvac_collapsed_v1';
+  const VAT_RATE = 0.18; // מע״מ בישראל נכון ל-2025
+  const HEBREW_MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+
+  // ==== מדרגות מס הכנסה לעצמאי בישראל 2025 (שנתי, ש״ח) ====
+  const INCOME_TAX_BRACKETS = [
+    { limit: 84120,  rate: 0.10 },
+    { limit: 120720, rate: 0.14 },
+    { limit: 193800, rate: 0.20 },
+    { limit: 269280, rate: 0.31 },
+    { limit: 560280, rate: 0.35 },
+    { limit: 721560, rate: 0.47 },
+    { limit: Infinity, rate: 0.50 }
+  ];
+
+  // ==== ביטוח לאומי + מס בריאות לעצמאי 2025 ====
+  const BITUACH_LEUMI = {
+    lowerLimit: 90264,   // ~60% משכר ממוצע (שנתי)
+    upperLimit: 608340,  // תקרה שנתית
+    lowerRate: 0.0597,   // 5.97% מתחת לתקרה (ביטוח לאומי + בריאות)
+    upperRate: 0.1783    // 17.83% מעל התקרה הנמוכה
+  };
+
+  function getCurrentMonth() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+
+  function getTodayLabel() {
+    const d = new Date();
+    return HEBREW_MONTHS[d.getMonth()] + ' ' + d.getDate();
+  }
+
+  function loadCollapsedPrefs() {
+    try {
+      return JSON.parse(localStorage.getItem(COLLAPSE_KEY)) || {};
+    } catch (e) { return {}; }
+  }
+
+  let state = {
+    view: 'list', // 'list', 'detail', 'supplier-list', 'supplier-detail'
+    activeTab: 'jobs', // 'jobs' | 'suppliers'
+    currentJobId: null,
+    currentSupplierId: null,
+    selectedMonth: getCurrentMonth(),
+    jobs: [],
+    suppliers: [],
+    collapsed: loadCollapsedPrefs()
+  };
+
+  let _lastDayChecked = new Date().getDate();
+
+  // ============== STORAGE ==============
+  function loadJobs() {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      state.jobs = data ? JSON.parse(data) : [];
+    } catch (e) {
+      state.jobs = [];
+    }
+  }
+
+  function saveJobs() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.jobs));
+    } catch (e) {
+      showToast('שגיאה בשמירת נתונים', 'error');
+    }
+  }
+
+  function loadSuppliers() {
+    try {
+      const data = localStorage.getItem(SUPPLIERS_STORAGE_KEY);
+      state.suppliers = data ? JSON.parse(data) : [];
+    } catch (e) {
+      state.suppliers = [];
+    }
+  }
+
+  function saveSuppliers() {
+    try {
+      localStorage.setItem(SUPPLIERS_STORAGE_KEY, JSON.stringify(state.suppliers));
+    } catch (e) {
+      showToast('שגיאה בשמירת ספקים', 'error');
+    }
+  }
+
+  function saveCollapsed() {
+    try {
+      localStorage.setItem(COLLAPSE_KEY, JSON.stringify(state.collapsed));
+    } catch (e) {}
+  }
+
+  function toggleCollapse(key) {
+    state.collapsed[key] = !state.collapsed[key];
+    saveCollapsed();
+    // Toggle CSS class directly for smooth animation (no full re-render)
+    const el = document.querySelector('[data-collapse="' + key + '"]');
+    if (el) el.classList.toggle('collapsed', !!state.collapsed[key]);
+  }
+
+  function collapsibleAttrs(key) {
+    return 'data-collapse="' + key + '"' + (state.collapsed[key] ? ' class="collapsed"' : '');
+  }
+
+  function collapseClass(key, baseClass) {
+    return baseClass + (state.collapsed[key] ? ' collapsed' : '');
+  }
+
+  // ============== HELPERS ==============
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function formatCurrency(n) {
+    n = Number(n) || 0;
+    return '₪' + n.toLocaleString('he-IL', { maximumFractionDigits: 0 });
+  }
+
+  function formatDateShort(iso) {
+    if (!iso) return '';
+    const parts = iso.split('-');
+    if (parts.length !== 3) return iso;
+    return parseInt(parts[2], 10) + '/' + parseInt(parts[1], 10) + '/' + parts[0].slice(2);
+  }
+
+  function formatDateLong(iso) {
+    if (!iso) return '';
+    const parts = iso.split('-');
+    if (parts.length !== 3) return iso;
+    const day = parseInt(parts[2], 10);
+    const monthName = HEBREW_MONTHS[parseInt(parts[1], 10) - 1] || '';
+    return day + ' ב' + monthName + ' ' + parts[0];
+  }
+
+  function formatDateRange(start, end) {
+    if (start && end) return formatDateShort(start) + ' ← ' + formatDateShort(end);
+    if (start) return 'התחיל: ' + formatDateShort(start);
+    if (end) return 'הסתיים: ' + formatDateShort(end);
+    return '';
+  }
+
+  function calcDaysBetween(start, end) {
+    if (!start || !end) return 0;
+    const s = new Date(start);
+    const e = new Date(end);
+    const diff = Math.round((e - s) / (1000 * 60 * 60 * 24));
+    return Math.max(0, diff + 1); // כולל את היום הראשון
+  }
+
+  function parseDate(iso) {
+    if (!iso) return { day: '', month: '', year: '' };
+    const parts = iso.split('-');
+    return {
+      year: parts[0] || '',
+      month: parts[1] ? String(parseInt(parts[1], 10)) : '',
+      day: parts[2] ? String(parseInt(parts[2], 10)) : ''
+    };
+  }
+
+  function buildDate(parts) {
+    if (!parts || !parts.year || !parts.month || !parts.day) return null;
+    const y = parts.year;
+    const m = String(parts.month).padStart(2, '0');
+    const d = String(parts.day).padStart(2, '0');
+    return y + '-' + m + '-' + d;
+  }
+
+  // מחזיר את החלקים השמורים של תאריך עבודה - תומך גם בחלקי וגם במלא
+  function getJobDateParts(job, dateType) {
+    const partsKey = dateType + 'DateParts';
+    const dateKey = dateType + 'Date';
+    if (job[partsKey] && typeof job[partsKey] === 'object') return job[partsKey];
+    if (job[dateKey]) return parseDate(job[dateKey]);
+    return { day: '', month: '', year: '' };
+  }
+
+  function dayOptions(selected) {
+    let html = '';
+    for (let d = 1; d <= 31; d++) {
+      html += '<option value="' + d + '"' + (String(d) === String(selected) ? ' selected' : '') + '>' + d + '</option>';
+    }
+    return html;
+  }
+
+  function monthOptions(selected) {
+    return HEBREW_MONTHS.map((m, i) => {
+      const val = i + 1;
+      return '<option value="' + val + '"' + (String(val) === String(selected) ? ' selected' : '') + '>' + m + '</option>';
+    }).join('');
+  }
+
+  function yearOptions(selected) {
+    const now = new Date().getFullYear();
+    let html = '';
+    for (let y = now - 3; y <= now + 2; y++) {
+      html += '<option value="' + y + '"' + (String(y) === String(selected) ? ' selected' : '') + '>' + y + '</option>';
+    }
+    return html;
+  }
+
+  function getJobMonth(job) {
+    if (job && job.month) return job.month;
+    const d = new Date((job && job.createdAt) || Date.now());
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+
+  function formatMonthLabel(monthKey, short) {
+    if (monthKey === 'all') return 'כל החודשים';
+    const parts = monthKey.split('-');
+    const year = parts[0];
+    const month = Number(parts[1]);
+    const m = HEBREW_MONTHS[month - 1] || '';
+    if (short) return m + ' ' + year.slice(2);
+    return m + ' ' + year;
+  }
+
+  // לכפתור החודש הנוכחי - מציג את התאריך של היום (מתעדכן יומית)
+  function formatMonthPillLabel(monthKey) {
+    if (monthKey === 'all') return 'הכל';
+    if (monthKey === getCurrentMonth()) return getTodayLabel();
+    return formatMonthLabel(monthKey, true);
+  }
+
+  // ====== חישוב מס הכנסה (מדרגות פרוגרסיביות) ======
+  function calcIncomeTaxAnnual(annualNetIncome) {
+    if (annualNetIncome <= 0) return 0;
+    let tax = 0;
+    let prev = 0;
+    for (const b of INCOME_TAX_BRACKETS) {
+      if (annualNetIncome <= prev) break;
+      const taxable = Math.min(annualNetIncome, b.limit) - prev;
+      tax += taxable * b.rate;
+      prev = b.limit;
+    }
+    return tax;
+  }
+
+  // ====== חישוב ביטוח לאומי + מס בריאות (לעצמאי) ======
+  function calcBituachLeumiAnnual(annualGross) {
+    if (annualGross <= 0) return 0;
+    let total = 0;
+    const lower = Math.min(annualGross, BITUACH_LEUMI.lowerLimit);
+    total += lower * BITUACH_LEUMI.lowerRate;
+    if (annualGross > BITUACH_LEUMI.lowerLimit) {
+      const upper = Math.min(annualGross, BITUACH_LEUMI.upperLimit) - BITUACH_LEUMI.lowerLimit;
+      total += upper * BITUACH_LEUMI.upperRate;
+    }
+    return total;
+  }
+
+  // עבור חודש בודד: מבצעים תחזית שנתית (×12) לחישוב מדרגות נכון, ואז חוזרים לחודשי
+  // שני החישובים (מס הכנסה + ביטוח לאומי) מתבצעים על ההכנסה ברוטו
+  function calcMonthlyTaxes(monthlyGross) {
+    const annualGross = monthlyGross * 12;
+    const annualIncomeTax = calcIncomeTaxAnnual(annualGross);
+    const annualBL = calcBituachLeumiAnnual(annualGross);
+    return {
+      incomeTax: annualIncomeTax / 12,
+      bituachLeumi: annualBL / 12,
+      total: (annualIncomeTax + annualBL) / 12
+    };
+  }
+
+  function calcPeriodTaxes(grossIncome, isFullYear) {
+    if (isFullYear) {
+      const incomeTax = calcIncomeTaxAnnual(grossIncome);
+      const bl = calcBituachLeumiAnnual(grossIncome);
+      return { incomeTax, bituachLeumi: bl, total: incomeTax + bl };
+    }
+    return calcMonthlyTaxes(grossIncome);
+  }
+
+  function getAvailableMonths() {
+    const months = new Set();
+    months.add(getCurrentMonth());
+    state.jobs.forEach(j => months.add(getJobMonth(j)));
+    return Array.from(months).sort().reverse();
+  }
+
+  function getMonthOptionsForJob() {
+    const months = new Set();
+    const now = new Date();
+    for (let i = 12; i >= -3; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      months.add(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'));
+    }
+    state.jobs.forEach(j => months.add(getJobMonth(j)));
+    return Array.from(months).sort().reverse();
+  }
+
+  function getFilteredJobs() {
+    if (state.selectedMonth === 'all') return state.jobs;
+    return state.jobs.filter(j => getJobMonth(j) === state.selectedMonth);
+  }
+
+  function getExpenseAmount(exp) {
+    if (!exp) return 0;
+    if (exp.type === 'per-meter') {
+      return (Number(exp.pricePerMeter) || 0) * (Number(exp.meters) || 0);
+    }
+    return Number(exp.amount) || 0;
+  }
+
+  function calcJob(job) {
+    // המשתמש מקליד סכום BASE (ללא מע״מ) - המערכת מוסיפה 18% לתצוגה
+    const baseIncome = Number(job.income) || 0;
+    const baseExpenses = (job.expenses || []).reduce((s, e) => s + getExpenseAmount(e), 0);
+
+    let income, expenses, vatAmount, vatOnExpenses, incomeExVat, netProfit, netPercent, profit, percent;
+
+    if (job.noVat) {
+      // עבודה ללא מע״מ - המע״מ לא חל, הסכום המוקלד הוא הסכום המלא
+      income = baseIncome;
+      expenses = baseExpenses;
+      vatAmount = 0;
+      vatOnExpenses = 0;
+      incomeExVat = baseIncome;
+      profit = baseIncome - baseExpenses;
+      percent = baseIncome > 0 ? (profit / baseIncome) * 100 : 0;
+      netProfit = profit;
+      netPercent = percent;
+    } else {
+      // הסכום המוקלד הוא BASE - מוסיפים מע״מ 18% לתצוגה ולחישובים
+      income = baseIncome * (1 + VAT_RATE);              // הכנסה כולל מע״מ (מה שהלקוח שילם)
+      expenses = baseExpenses * (1 + VAT_RATE);          // הוצאות כולל מע״מ (מה ששילם לספקים)
+      vatAmount = baseIncome * VAT_RATE;                 // מע״מ על ההכנסה
+      vatOnExpenses = baseExpenses * VAT_RATE;           // מע״מ על ההוצאות (מקוזז)
+      incomeExVat = baseIncome;                          // הכנסה ללא מע״מ (BASE)
+      profit = income - expenses;                        // רווח ברוטו כולל מע״מ
+      percent = income > 0 ? (profit / income) * 100 : 0;
+      // רווח נטו: ההפרש בין הבסיסים (לאחר קיזוז המע״מ)
+      netProfit = baseIncome - baseExpenses;
+      // אחוז הרווח הנטו - יחסית להכנסה המוצגת (כולל מע״מ) כדי להתאים למה שמוצג בכרטיס
+      netPercent = income > 0 ? (netProfit / income) * 100 : 0;
+    }
+
+    return {
+      income, expenses, profit, percent,
+      vatAmount, vatOnExpenses, incomeExVat,
+      netProfit, netPercent,
+      noVat: !!job.noVat,
+      baseIncome, baseExpenses
+    };
+  }
+
+  function profitClass(percent, hasIncome) {
+    if (!hasIncome) return 'profit-none';
+    if (percent >= 40) return 'profit-high';
+    if (percent >= 20) return 'profit-medium';
+    return 'profit-low';
+  }
+
+  function meterColor(percent, hasIncome) {
+    if (!hasIncome) return '';
+    if (percent >= 40) return 'green';
+    if (percent >= 20) return 'orange';
+    return 'red';
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str || '';
+    return div.innerHTML;
+  }
+
+  function showToast(msg, type) {
+    const toast = document.getElementById('toast');
+    toast.className = 'toast' + (type ? ' ' + type : '');
+    toast.innerHTML = (type === 'success' ? '✓ ' : type === 'error' ? '⚠ ' : '') + escapeHtml(msg);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  // ============== ACTIONS ==============
+  function addJob(name) {
+    const month = state.selectedMonth === 'all' ? getCurrentMonth() : state.selectedMonth;
+    const job = {
+      id: uid(),
+      name: name || 'עבודה חדשה',
+      income: 0,
+      expenses: [],
+      month: month,
+      createdAt: Date.now()
+    };
+    state.jobs.unshift(job);
+    saveJobs();
+    state.currentJobId = job.id;
+    state.view = 'detail';
+    render();
+    showToast('עבודה חדשה נוצרה', 'success');
+  }
+
+  function selectMonth(monthKey) {
+    state.selectedMonth = monthKey;
+    render();
+  }
+
+  function handleJobMonthChange(jobId, value) {
+    updateJob(jobId, { month: value });
+    showToast('החודש עודכן', 'success');
+  }
+
+  function handleJobStartDateChange(jobId, value) {
+    updateJob(jobId, { startDate: value || null });
+    render();
+  }
+
+  function handleJobEndDateChange(jobId, value) {
+    updateJob(jobId, { endDate: value || null });
+    render();
+  }
+
+  function handleDatePartChange(jobId, dateType, part, value) {
+    const job = state.jobs.find(j => j.id === jobId);
+    if (!job) return;
+    const partsKey = dateType + 'DateParts';
+    const dateKey = dateType + 'Date';
+    // אתחל את החלקים אם לא קיימים (כולל המרה מתאריך ישן אם יש)
+    const current = getJobDateParts(job, dateType);
+    const updated = Object.assign({}, current, { [part]: value });
+    // שמור את החלקים החלקיים על העבודה (גם אם לא מלאים)
+    job[partsKey] = updated;
+    // התאריך השלם (ISO) נשמר רק כשכל החלקים מלאים
+    job[dateKey] = buildDate(updated);
+    saveJobs();
+    render();
+  }
+
+  function clearJobDate(jobId, dateType) {
+    const job = state.jobs.find(j => j.id === jobId);
+    if (!job) return;
+    const partsKey = dateType + 'DateParts';
+    const dateKey = dateType + 'Date';
+    job[partsKey] = { day: '', month: '', year: '' };
+    job[dateKey] = null;
+    saveJobs();
+    render();
+    showToast('התאריך נוקה', 'success');
+  }
+
+  function toggleNoVat(jobId) {
+    const job = state.jobs.find(j => j.id === jobId);
+    if (!job) return;
+    job.noVat = !job.noVat;
+    saveJobs();
+    render();
+    showToast(job.noVat ? 'העבודה מחושבת ללא מע״מ' : 'העבודה מחושבת כולל מע״מ', 'success');
+  }
+
+  function deleteJob(id) {
+    state.jobs = state.jobs.filter(j => j.id !== id);
+    saveJobs();
+    if (state.currentJobId === id) {
+      state.currentJobId = null;
+      state.view = 'list';
+    }
+    render();
+    showToast('העבודה נמחקה', 'success');
+  }
+
+  function updateJob(id, updates) {
+    const job = state.jobs.find(j => j.id === id);
+    if (!job) return;
+    Object.assign(job, updates);
+    saveJobs();
+  }
+
+  function addExpense(jobId, data) {
+    const job = state.jobs.find(j => j.id === jobId);
+    if (!job) return;
+    if (!job.expenses) job.expenses = [];
+    job.expenses.push({
+      id: uid(),
+      name: data.name || 'הוצאה',
+      type: data.type || 'fixed',
+      amount: Number(data.amount) || 0,
+      pricePerMeter: Number(data.pricePerMeter) || 0,
+      meters: Number(data.meters) || 0
+    });
+    saveJobs();
+  }
+
+  function updateExpense(jobId, expenseId, updates) {
+    const job = state.jobs.find(j => j.id === jobId);
+    if (!job) return;
+    const exp = job.expenses.find(e => e.id === expenseId);
+    if (!exp) return;
+    Object.assign(exp, updates);
+    saveJobs();
+  }
+
+  function deleteExpense(jobId, expenseId) {
+    const job = state.jobs.find(j => j.id === jobId);
+    if (!job) return;
+    job.expenses = job.expenses.filter(e => e.id !== expenseId);
+    saveJobs();
+  }
+
+  // ============== SUPPLIERS ==============
+  function addSupplier(name) {
+    const sup = {
+      id: uid(),
+      name: name || 'ספק חדש',
+      items: [],
+      balance: 0,
+      createdAt: Date.now()
+    };
+    state.suppliers.unshift(sup);
+    saveSuppliers();
+    state.currentSupplierId = sup.id;
+    state.view = 'supplier-detail';
+    render();
+    showToast('ספק חדש נוסף', 'success');
+  }
+
+  function deleteSupplier(id) {
+    state.suppliers = state.suppliers.filter(s => s.id !== id);
+    saveSuppliers();
+    if (state.currentSupplierId === id) {
+      state.currentSupplierId = null;
+      state.view = 'supplier-list';
+    }
+    render();
+    showToast('הספק נמחק', 'success');
+  }
+
+  function updateSupplier(id, updates) {
+    const sup = state.suppliers.find(s => s.id === id);
+    if (!sup) return;
+    Object.assign(sup, updates);
+    saveSuppliers();
+  }
+
+  function addSupplierItem(supplierId, name, price) {
+    const sup = state.suppliers.find(s => s.id === supplierId);
+    if (!sup) return;
+    if (!sup.items) sup.items = [];
+    sup.items.push({
+      id: uid(),
+      name: name || 'פריט',
+      price: Number(price) || 0
+    });
+    saveSuppliers();
+  }
+
+  function updateSupplierItem(supplierId, itemId, updates) {
+    const sup = state.suppliers.find(s => s.id === supplierId);
+    if (!sup) return;
+    const item = (sup.items || []).find(i => i.id === itemId);
+    if (!item) return;
+    Object.assign(item, updates);
+    saveSuppliers();
+  }
+
+  function deleteSupplierItem(supplierId, itemId) {
+    const sup = state.suppliers.find(s => s.id === supplierId);
+    if (!sup) return;
+    sup.items = (sup.items || []).filter(i => i.id !== itemId);
+    saveSuppliers();
+  }
+
+  function adjustSupplierBalance(supplierId, delta) {
+    const sup = state.suppliers.find(s => s.id === supplierId);
+    if (!sup) return;
+    sup.balance = (Number(sup.balance) || 0) + delta;
+    saveSuppliers();
+  }
+
+  function setSupplierBalance(supplierId, value) {
+    const sup = state.suppliers.find(s => s.id === supplierId);
+    if (!sup) return;
+    sup.balance = Number(value) || 0;
+    saveSuppliers();
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    if (tab === 'jobs') {
+      state.view = 'list';
+      state.currentSupplierId = null;
+    } else {
+      state.view = 'supplier-list';
+      state.currentJobId = null;
+    }
+    render();
+  }
+
+  function openSupplier(id) {
+    state.currentSupplierId = id;
+    state.view = 'supplier-detail';
+    render();
+  }
+
+  function goBackToSuppliers() {
+    state.view = 'supplier-list';
+    state.currentSupplierId = null;
+    render();
+  }
+
+  function handleSupplierNameChange(id, value) {
+    updateSupplier(id, { name: value.trim() || 'ספק ללא שם' });
+    showToast('שם עודכן', 'success');
+  }
+
+  function handleSupplierItemNameChange(supId, itemId, value) {
+    updateSupplierItem(supId, itemId, { name: value.trim() || 'פריט' });
+  }
+
+  function handleSupplierItemPriceChange(supId, itemId, value) {
+    updateSupplierItem(supId, itemId, { price: Number(value) || 0 });
+  }
+
+  function handleDeleteSupplierItem(supId, itemId) {
+    deleteSupplierItem(supId, itemId);
+    render();
+    showToast('הפריט נמחק', 'success');
+  }
+
+  // ============== MODALS ==============
+  function showModal(html) {
+    closeModal();
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.id = 'modal-overlay';
+    overlay.innerHTML = html;
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal();
+    });
+    document.body.appendChild(overlay);
+    setTimeout(() => {
+      const firstInput = overlay.querySelector('input');
+      if (firstInput) firstInput.focus();
+    }, 100);
+  }
+
+  function closeModal() {
+    const m = document.getElementById('modal-overlay');
+    if (m) m.remove();
+  }
+
+  function showAddJobModal() {
+    showModal(`
+      <div class="modal">
+        <div class="modal-title">✨ עבודה חדשה</div>
+        <div class="modal-text">תן שם לעבודה כדי להתחיל לעקוב אחר ההוצאות וההכנסות</div>
+        <input type="text" class="modal-input" id="new-job-name" placeholder="לדוגמה: התקנת מזגן ברחוב הרצל">
+        <div class="modal-actions">
+          <button class="modal-btn secondary" onclick="HVAC.closeModal()">ביטול</button>
+          <button class="modal-btn primary" onclick="HVAC.confirmAddJob()">צור עבודה</button>
+        </div>
+      </div>
+    `);
+    setTimeout(() => {
+      const input = document.getElementById('new-job-name');
+      if (input) {
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') confirmAddJob();
+        });
+      }
+    }, 50);
+  }
+
+  function confirmAddJob() {
+    const input = document.getElementById('new-job-name');
+    const name = input ? input.value.trim() : '';
+    if (!name) {
+      input.focus();
+      input.style.borderColor = 'var(--danger)';
+      setTimeout(() => input.style.borderColor = '', 2000);
+      return;
+    }
+    closeModal();
+    addJob(name);
+  }
+
+  function showDeleteJobModal(id, name) {
+    showModal(`
+      <div class="modal">
+        <div class="modal-title">🗑️ מחיקת עבודה</div>
+        <div class="modal-text">האם אתה בטוח שברצונך למחוק את "${escapeHtml(name)}"? לא ניתן לשחזר את הפעולה.</div>
+        <div class="modal-actions">
+          <button class="modal-btn secondary" onclick="HVAC.closeModal()">ביטול</button>
+          <button class="modal-btn danger" onclick="HVAC.confirmDeleteJob('${id}')">מחק</button>
+        </div>
+      </div>
+    `);
+  }
+
+  function confirmDeleteJob(id) {
+    closeModal();
+    deleteJob(id);
+  }
+
+  function showAddExpenseModal(jobId) {
+    showModal(`
+      <div class="modal">
+        <div class="modal-title">💸 הוסף הוצאה</div>
+        <div class="modal-text">בחר סוג חישוב והזן את הפרטים</div>
+
+        <div class="type-toggle" id="type-toggle">
+          <button type="button" class="toggle-btn active" data-type="fixed" onclick="HVAC.switchExpenseType('fixed')">
+            <span>💸</span><span>סכום קבוע</span>
+          </button>
+          <button type="button" class="toggle-btn" data-type="per-meter" onclick="HVAC.switchExpenseType('per-meter')">
+            <span>📏</span><span>מחיר למטר</span>
+          </button>
+        </div>
+
+        <input type="text" class="modal-input" id="new-expense-name" placeholder="שם ההוצאה (למשל: מזגן / צינור נחושת)">
+
+        <div id="fixed-fields">
+          <input type="number" class="modal-input amount" id="new-expense-amount" placeholder="סכום בש״ח" min="0" step="any">
+        </div>
+
+        <div id="meter-fields" style="display: none;">
+          <div class="meter-fields-group">
+            <input type="number" class="modal-input amount" id="new-expense-price-per-meter" placeholder="₪ למטר" min="0" step="any" oninput="HVAC.updateMeterCalc()">
+            <input type="number" class="modal-input amount" id="new-expense-meters" placeholder="כמות מטרים" min="0" step="any" oninput="HVAC.updateMeterCalc()">
+          </div>
+          <div class="meter-calc-display">
+            <span class="calc-label">סה״כ עלות:</span>
+            <span class="calc-value" id="meter-calc-result">₪0</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="modal-btn secondary" onclick="HVAC.closeModal()">ביטול</button>
+          <button class="modal-btn primary" onclick="HVAC.confirmAddExpense('${jobId}')">הוסף</button>
+        </div>
+      </div>
+    `);
+    state._expenseType = 'fixed';
+    setTimeout(() => {
+      const nameI = document.getElementById('new-expense-name');
+      const amtI = document.getElementById('new-expense-amount');
+      if (nameI) {
+        nameI.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            if (state._expenseType === 'fixed') amtI.focus();
+            else document.getElementById('new-expense-price-per-meter').focus();
+          }
+        });
+      }
+      if (amtI) {
+        amtI.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') confirmAddExpense(jobId);
+        });
+      }
+      const ppmI = document.getElementById('new-expense-price-per-meter');
+      const mtrI = document.getElementById('new-expense-meters');
+      if (ppmI) ppmI.addEventListener('keydown', (e) => { if (e.key === 'Enter') mtrI.focus(); });
+      if (mtrI) mtrI.addEventListener('keydown', (e) => { if (e.key === 'Enter') confirmAddExpense(jobId); });
+    }, 50);
+  }
+
+  function switchExpenseType(type) {
+    state._expenseType = type;
+    document.querySelectorAll('#type-toggle .toggle-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.type === type);
+    });
+    document.getElementById('fixed-fields').style.display = type === 'fixed' ? '' : 'none';
+    document.getElementById('meter-fields').style.display = type === 'per-meter' ? '' : 'none';
+  }
+
+  function updateMeterCalc() {
+    const ppm = Number(document.getElementById('new-expense-price-per-meter').value) || 0;
+    const m = Number(document.getElementById('new-expense-meters').value) || 0;
+    const result = document.getElementById('meter-calc-result');
+    if (result) result.textContent = formatCurrency(ppm * m);
+  }
+
+  // ============== SUPPLIER MODALS ==============
+  function showAddSupplierModal() {
+    showModal(`
+      <div class="modal">
+        <div class="modal-title">🏪 ספק חדש</div>
+        <div class="modal-text">הזן שם של הספק/חנות שלך</div>
+        <input type="text" class="modal-input" id="new-supplier-name" placeholder="לדוגמה: חשמל מרכזי / מזגנים אקספרס">
+        <div class="modal-actions">
+          <button class="modal-btn secondary" onclick="HVAC.closeModal()">ביטול</button>
+          <button class="modal-btn primary" onclick="HVAC.confirmAddSupplier()">הוסף ספק</button>
+        </div>
+      </div>
+    `);
+    setTimeout(() => {
+      const i = document.getElementById('new-supplier-name');
+      if (i) i.addEventListener('keydown', (e) => { if (e.key === 'Enter') confirmAddSupplier(); });
+    }, 50);
+  }
+
+  function confirmAddSupplier() {
+    const i = document.getElementById('new-supplier-name');
+    const name = i ? i.value.trim() : '';
+    if (!name) {
+      i.focus();
+      i.style.borderColor = 'var(--danger)';
+      setTimeout(() => i.style.borderColor = '', 2000);
+      return;
+    }
+    closeModal();
+    addSupplier(name);
+  }
+
+  function showDeleteSupplierModal(id, name) {
+    showModal(`
+      <div class="modal">
+        <div class="modal-title">🗑️ מחיקת ספק</div>
+        <div class="modal-text">האם למחוק את "${escapeHtml(name)}"? כל הפריטים והיתרה יימחקו.</div>
+        <div class="modal-actions">
+          <button class="modal-btn secondary" onclick="HVAC.closeModal()">ביטול</button>
+          <button class="modal-btn danger" onclick="HVAC.confirmDeleteSupplier('${id}')">מחק</button>
+        </div>
+      </div>
+    `);
+  }
+
+  function confirmDeleteSupplier(id) {
+    closeModal();
+    deleteSupplier(id);
+  }
+
+  function showAddItemModal(supplierId) {
+    showModal(`
+      <div class="modal">
+        <div class="modal-title">📋 פריט חדש במחירון</div>
+        <div class="modal-text">הזן שם הפריט והמחיר שאתה מקבל מהספק</div>
+        <input type="text" class="modal-input" id="new-item-name" placeholder="שם הפריט">
+        <input type="number" class="modal-input amount" id="new-item-price" placeholder="מחיר בש״ח" min="0" step="any">
+        <div class="modal-actions">
+          <button class="modal-btn secondary" onclick="HVAC.closeModal()">ביטול</button>
+          <button class="modal-btn primary" onclick="HVAC.confirmAddItem('${supplierId}')">הוסף</button>
+        </div>
+      </div>
+    `);
+    setTimeout(() => {
+      const n = document.getElementById('new-item-name');
+      const p = document.getElementById('new-item-price');
+      if (n) n.addEventListener('keydown', (e) => { if (e.key === 'Enter') p.focus(); });
+      if (p) p.addEventListener('keydown', (e) => { if (e.key === 'Enter') confirmAddItem(supplierId); });
+    }, 50);
+  }
+
+  function confirmAddItem(supplierId) {
+    const n = document.getElementById('new-item-name');
+    const p = document.getElementById('new-item-price');
+    const name = n ? n.value.trim() : '';
+    if (!name) {
+      n.focus();
+      n.style.borderColor = 'var(--danger)';
+      setTimeout(() => n.style.borderColor = '', 2000);
+      return;
+    }
+    const price = p ? Number(p.value) : 0;
+    closeModal();
+    addSupplierItem(supplierId, name, price);
+    render();
+    showToast('פריט נוסף למחירון', 'success');
+  }
+
+  function showAdjustBalanceModal(supplierId, action) {
+    // action: 'credit' (+) or 'debt' (-)
+    const isCredit = action === 'credit';
+    showModal(`
+      <div class="modal">
+        <div class="modal-title">${isCredit ? '💰 הוספת זכות' : '📝 הוספת חוב'}</div>
+        <div class="modal-text">${isCredit ? 'הזן סכום שיתווסף לזכות שלך בחנות' : 'הזן סכום של חוב שנוסף לחנות'}</div>
+        <input type="number" class="modal-input amount" id="balance-delta" placeholder="סכום בש״ח" min="0" step="any">
+        <input type="text" class="modal-input" id="balance-note" placeholder="הערה (אופציונלי)">
+        <div class="modal-actions">
+          <button class="modal-btn secondary" onclick="HVAC.closeModal()">ביטול</button>
+          <button class="modal-btn ${isCredit ? 'primary' : 'danger'}" onclick="HVAC.confirmAdjustBalance('${supplierId}', '${action}')">${isCredit ? 'הוסף זכות' : 'הוסף חוב'}</button>
+        </div>
+      </div>
+    `);
+    setTimeout(() => {
+      const i = document.getElementById('balance-delta');
+      if (i) { i.focus(); i.addEventListener('keydown', (e) => { if (e.key === 'Enter') confirmAdjustBalance(supplierId, action); }); }
+    }, 50);
+  }
+
+  function confirmAdjustBalance(supplierId, action) {
+    const i = document.getElementById('balance-delta');
+    const amount = i ? Number(i.value) : 0;
+    if (!amount || amount <= 0) {
+      i.focus();
+      i.style.borderColor = 'var(--danger)';
+      setTimeout(() => i.style.borderColor = '', 2000);
+      return;
+    }
+    const delta = action === 'credit' ? amount : -amount;
+    closeModal();
+    adjustSupplierBalance(supplierId, delta);
+    render();
+    showToast(action === 'credit' ? 'נוספה זכות' : 'נוסף חוב', 'success');
+  }
+
+  function showSetBalanceModal(supplierId) {
+    const sup = state.suppliers.find(s => s.id === supplierId);
+    showModal(`
+      <div class="modal">
+        <div class="modal-title">✏️ עדכון יתרה</div>
+        <div class="modal-text">הזן את היתרה הנוכחית. ערך חיובי = זכות, ערך שלילי = חוב</div>
+        <input type="number" class="modal-input amount" id="balance-value" placeholder="0" step="any" value="${sup ? sup.balance : 0}">
+        <div class="modal-actions">
+          <button class="modal-btn secondary" onclick="HVAC.closeModal()">ביטול</button>
+          <button class="modal-btn primary" onclick="HVAC.confirmSetBalance('${supplierId}')">שמור</button>
+        </div>
+      </div>
+    `);
+    setTimeout(() => {
+      const i = document.getElementById('balance-value');
+      if (i) { i.focus(); i.select(); i.addEventListener('keydown', (e) => { if (e.key === 'Enter') confirmSetBalance(supplierId); }); }
+    }, 50);
+  }
+
+  function confirmSetBalance(supplierId) {
+    const i = document.getElementById('balance-value');
+    const value = i ? Number(i.value) : 0;
+    closeModal();
+    setSupplierBalance(supplierId, value);
+    render();
+    showToast('היתרה עודכנה', 'success');
+  }
+
+  function confirmAddExpense(jobId) {
+    const nameI = document.getElementById('new-expense-name');
+    const name = nameI ? nameI.value.trim() : '';
+    if (!name) {
+      nameI.focus();
+      nameI.style.borderColor = 'var(--danger)';
+      setTimeout(() => nameI.style.borderColor = '', 2000);
+      return;
+    }
+    const type = state._expenseType || 'fixed';
+    const data = { name, type };
+    if (type === 'per-meter') {
+      data.pricePerMeter = Number(document.getElementById('new-expense-price-per-meter').value) || 0;
+      data.meters = Number(document.getElementById('new-expense-meters').value) || 0;
+    } else {
+      data.amount = Number(document.getElementById('new-expense-amount').value) || 0;
+    }
+    closeModal();
+    addExpense(jobId, data);
+    render();
+    showToast('הוצאה נוספה', 'success');
+  }
+
+  // ============== VIEWS ==============
+  function renderListView() {
+    const filteredJobs = getFilteredJobs();
+    const totals = filteredJobs.reduce((acc, job) => {
+      const c = calcJob(job);
+      acc.income += c.income;
+      acc.expenses += c.expenses;
+      acc.netProfit += c.netProfit;
+      acc.vatAmount += c.vatAmount;
+      acc.incomeExVat += c.incomeExVat;
+      return acc;
+    }, { income: 0, expenses: 0, netProfit: 0, vatAmount: 0, incomeExVat: 0 });
+
+    const months = getAvailableMonths();
+    const monthCollapsed = state.collapsed['month'];
+    const monthSelectorHtml = `
+      <div class="month-selector-wrapper collapsible${monthCollapsed ? ' collapsed' : ''}" data-collapse="month">
+        <div class="month-selector-header collapsible-header" onclick="HVAC.toggleCollapse('month')">
+          <span class="month-selector-icon">📅</span>
+          <span class="month-selector-label">תצוגה לפי חודש:</span>
+          <span class="month-selector-current">${escapeHtml(formatMonthLabel(state.selectedMonth))}</span>
+          <span class="collapse-arrow">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <div class="month-pills">
+            <button class="month-pill ${state.selectedMonth === 'all' ? 'active' : ''}" onclick="HVAC.selectMonth('all')">
+              <span>🗂️</span><span>הכל</span>
+            </button>
+            ${months.map(m => `
+              <button class="month-pill ${state.selectedMonth === m ? 'active' : ''}${m === getCurrentMonth() ? ' is-today' : ''}" onclick="HVAC.selectMonth('${m}')">
+                ${m === getCurrentMonth() ? '<span class="today-dot">●</span>' : ''}
+                <span>${escapeHtml(formatMonthPillLabel(m))}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const noJobsAtAll = state.jobs.length === 0;
+    const noJobsThisMonth = filteredJobs.length === 0 && !noJobsAtAll;
+
+    const jobsHtml = noJobsAtAll
+      ? `<div class="empty-state">
+          <div class="empty-icon">🔧</div>
+          <div class="empty-text">אין עבודות עדיין</div>
+          <div class="empty-subtext">לחץ על "הוסף עבודה חדשה" כדי להתחיל</div>
+        </div>`
+      : noJobsThisMonth
+      ? `<div class="empty-state">
+          <div class="empty-icon">📅</div>
+          <div class="empty-text">אין עבודות בחודש ${escapeHtml(formatMonthLabel(state.selectedMonth))}</div>
+          <div class="empty-subtext">בחר חודש אחר או הוסף עבודה חדשה</div>
+        </div>`
+      : `<div class="jobs-list">
+          ${filteredJobs.map((job, i) => {
+            const c = calcJob(job);
+            const cls = profitClass(c.netPercent, c.incomeExVat > 0);
+            const widthPct = Math.max(0, Math.min(100, c.netPercent));
+            return `
+              <div class="job-card ${cls}" style="animation-delay: ${i * 0.05}s" onclick="HVAC.openJob('${job.id}')">
+                <div class="job-card-header">
+                  <div class="job-name">
+                    <span class="job-name-icon">❄️</span>
+                    <span>${escapeHtml(job.name)}</span>
+                  </div>
+                  ${c.noVat ? '<span class="no-vat-badge">🚫 ללא מע״מ</span>' : ''}
+                  <button class="delete-btn" onclick="event.stopPropagation(); HVAC.showDeleteJobModal('${job.id}', ${JSON.stringify(job.name).replace(/"/g, '&quot;')})">🗑️</button>
+                </div>
+                ${(job.startDate || job.endDate) ? `
+                  <div class="job-date-range">
+                    <span class="job-date-icon">📆</span>
+                    <span class="job-date-text">${escapeHtml(formatDateRange(job.startDate, job.endDate))}</span>
+                  </div>
+                ` : ''}
+                <div class="job-stats">
+                  <div class="job-stat">
+                    <div class="job-stat-label">💰 הכנסה${c.noVat ? '' : ' (כולל מע״מ)'}</div>
+                    <div class="job-stat-value income">${formatCurrency(c.income)}</div>
+                  </div>
+                  <div class="job-stat">
+                    <div class="job-stat-label">📤 הוצאות${c.noVat ? '' : ' (כולל מע״מ)'}</div>
+                    <div class="job-stat-value expense">${formatCurrency(c.expenses)}</div>
+                  </div>
+                </div>
+                <div class="job-net-row">
+                  <div class="job-net-item">
+                    <span class="job-net-icon">🧾</span>
+                    <span class="job-net-label">מע״מ:</span>
+                    <span class="job-net-value vat">${c.noVat ? '—' : formatCurrency(c.vatAmount)}</span>
+                  </div>
+                  <div class="job-net-item">
+                    <span class="job-net-icon">💚</span>
+                    <span class="job-net-label">רווח נטו:</span>
+                    <span class="job-net-value net ${c.netProfit >= 0 ? '' : 'negative'}">${formatCurrency(c.netProfit)}</span>
+                  </div>
+                </div>
+                <div class="profit-bar-container">
+                  <span class="profit-bar-label">📊 רווח נטו</span>
+                  <div class="profit-bar-track">
+                    <div class="profit-bar-fill" style="width: ${widthPct}%"></div>
+                  </div>
+                  <span class="profit-percent">${c.incomeExVat > 0 ? c.netPercent.toFixed(0) + '%' : '–'}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>`;
+
+    return `
+      <div class="header">
+        <div class="header-content">
+          <div class="header-text">
+            <h1>ניהול עבודות</h1>
+            <p>טכנאי מזגנים מקצועי</p>
+          </div>
+          <div class="header-icon">🛠️</div>
+        </div>
+      </div>
+
+      ${renderTabBar()}
+
+      ${monthSelectorHtml}
+
+      <div class="stats-wrapper collapsible${state.collapsed['stats'] ? ' collapsed' : ''}" data-collapse="stats">
+        <div class="stats-wrapper-header collapsible-header" onclick="HVAC.toggleCollapse('stats')">
+          <span class="section-icon">📊</span>
+          <span class="stats-wrapper-title">סטטיסטיקות החודש</span>
+          <span class="stats-wrapper-sub">${filteredJobs.length} עבודות</span>
+          <span class="collapse-arrow">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <div class="stats-bar">
+            <div class="stat-card">
+              <div class="stat-label">💰 סה״כ הכנסה (כולל מע״מ)</div>
+              <div class="stat-value blue">${formatCurrency(totals.income)}</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">📤 סה״כ הוצאות (כולל מע״מ)</div>
+              <div class="stat-value">${formatCurrency(totals.expenses)}</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">🧾 מע״מ (${(VAT_RATE*100).toFixed(0)}%)</div>
+              <div class="stat-value vat">${formatCurrency(totals.vatAmount)}</div>
+            </div>
+            <div class="stat-card stat-card-wide">
+              <div class="stat-label">💚 סה״כ רווח נטו (אחרי קיזוז מע״מ)</div>
+              <div class="stat-value ${totals.netProfit >= 0 ? 'green' : ''}" style="${totals.netProfit < 0 ? 'color: var(--danger)' : ''}">${formatCurrency(totals.netProfit)}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      ${renderTaxSection(totals)}
+
+      <button class="add-job-btn" onclick="HVAC.showAddJobModal()">
+        <span class="plus-icon">+</span>
+        <span>הוסף עבודה חדשה</span>
+      </button>
+
+      ${jobsHtml}
+    `;
+  }
+
+  function renderTabBar() {
+    return `
+      <div class="tab-bar">
+        <button class="tab ${state.activeTab === 'jobs' ? 'active' : ''}" onclick="HVAC.switchTab('jobs')">
+          <span class="tab-icon">🛠️</span>
+          <span>עבודות</span>
+        </button>
+        <button class="tab ${state.activeTab === 'suppliers' ? 'active' : ''}" onclick="HVAC.switchTab('suppliers')">
+          <span class="tab-icon">📦</span>
+          <span>ספקים</span>
+          ${state.suppliers.length > 0 ? `<span class="tab-badge">${state.suppliers.length}</span>` : ''}
+        </button>
+      </div>
+    `;
+  }
+
+  function renderTaxSection(totals) {
+    const isFullYear = state.selectedMonth === 'all';
+    const grossIncome = totals.incomeExVat; // הכנסה ברוטו (ללא מע״מ)
+    const taxes = calcPeriodTaxes(grossIncome, isFullYear);
+    const periodLabel = isFullYear ? 'שנתי משוער' : formatMonthLabel(state.selectedMonth);
+    const calcLabel = isFullYear ? '(לפי הנתונים בפועל)' : '(ע״פ תחזית שנתית ×12)';
+    const isCollapsed = state.collapsed['tax'];
+
+    return `
+      <div class="tax-section collapsible${isCollapsed ? ' collapsed' : ''}" data-collapse="tax">
+        <div class="tax-header collapsible-header" onclick="HVAC.toggleCollapse('tax')">
+          <span class="tax-icon">📋</span>
+          <div class="tax-header-text">
+            <div class="tax-title">חישוב מסים - ${escapeHtml(periodLabel)}</div>
+            <div class="tax-subtitle">חוקי מס בישראל 2025 ${calcLabel}</div>
+          </div>
+          <span class="collapse-arrow">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <div class="tax-grid">
+            <div class="tax-item">
+              <div class="tax-item-label">📊 מס הכנסה משוער</div>
+              <div class="tax-item-sub">על הכנסה ברוטו ${formatCurrency(grossIncome)}</div>
+              <div class="tax-item-value income-tax">${formatCurrency(taxes.incomeTax)}</div>
+            </div>
+            <div class="tax-item">
+              <div class="tax-item-label">🏥 ביטוח לאומי + בריאות</div>
+              <div class="tax-item-sub">על הכנסה ברוטו ${formatCurrency(grossIncome)}</div>
+              <div class="tax-item-value bl-tax">${formatCurrency(taxes.bituachLeumi)}</div>
+            </div>
+          </div>
+          <div class="tax-total-row">
+            <span class="tax-total-label">💼 סה״כ חבות מס משוערת</span>
+            <span class="tax-total-value">${formatCurrency(taxes.total)}</span>
+          </div>
+          <div class="tax-note-small">
+            💡 הערכה משוערת לפי מדרגות מס פרוגרסיביות 2025. שני החישובים מבוצעים על ההכנסה ברוטו. החישוב הסופי תלוי בנתונים נוספים (זיכויים, ניכויים) - מומלץ להתייעץ עם רואה חשבון.
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderDetailView() {
+    const job = state.jobs.find(j => j.id === state.currentJobId);
+    if (!job) {
+      state.view = 'list';
+      return renderListView();
+    }
+    const c = calcJob(job);
+    const widthPct = Math.max(0, Math.min(100, c.percent));
+    const mColor = meterColor(c.percent, c.income > 0);
+    const profitColorClass = c.profit >= 0 ? 'profit-positive' : 'profit-negative';
+
+    const expensesHtml = (job.expenses || []).length === 0
+      ? `<div style="text-align:center; padding: 24px 12px; color: var(--text-muted); font-size: 14px;">
+          <div style="font-size: 36px; margin-bottom: 8px; opacity: 0.4;">📋</div>
+          <div>אין הוצאות עדיין. לחץ על הכפתור למטה להוספה.</div>
+        </div>`
+      : `<div class="expenses-list">
+          ${job.expenses.map((exp, i) => {
+            const isPerMeter = exp.type === 'per-meter';
+            const total = getExpenseAmount(exp);
+            const totalWithVat = job.noVat ? total : total * (1 + VAT_RATE);
+            if (isPerMeter) {
+              return `
+                <div class="expense-item per-meter" style="animation-delay: ${i * 0.04}s">
+                  <div class="expense-main-row">
+                    <div class="expense-icon" style="background: rgba(245, 158, 11, 0.15); color: var(--warning);">📏</div>
+                    <input type="text" class="expense-name-input" value="${escapeHtml(exp.name)}"
+                      onchange="HVAC.handleExpenseNameChange('${job.id}', '${exp.id}', this.value)"
+                      placeholder="שם הוצאה">
+                    <span class="expense-type-badge">למטר</span>
+                    <button class="expense-delete" onclick="HVAC.handleDeleteExpense('${job.id}', '${exp.id}')">✕</button>
+                  </div>
+                  <div class="expense-meter-row">
+                    <input type="number" class="meter-input" value="${exp.pricePerMeter || ''}"
+                      onchange="HVAC.handlePricePerMeterChange('${job.id}', '${exp.id}', this.value)"
+                      placeholder="0" min="0" step="any">
+                    <span class="meter-unit">₪/מ׳</span>
+                    <span class="meter-multiply">×</span>
+                    <input type="number" class="meter-input" value="${exp.meters || ''}"
+                      onchange="HVAC.handleMetersChange('${job.id}', '${exp.id}', this.value)"
+                      placeholder="0" min="0" step="any">
+                    <span class="meter-unit">מ׳</span>
+                    <span class="meter-equals">=</span>
+                    <span class="meter-total" id="meter-total-${exp.id}">${formatCurrency(total)}</span>
+                  </div>
+                  ${(!job.noVat && total > 0) ? `
+                    <div class="expense-with-vat" id="exp-vat-${exp.id}">
+                      <span>💡 כולל מע״מ:</span>
+                      <strong>${formatCurrency(totalWithVat)}</strong>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }
+            return `
+              <div class="expense-item" style="animation-delay: ${i * 0.04}s">
+                <div class="expense-main-row">
+                  <div class="expense-icon">💸</div>
+                  <input type="text" class="expense-name-input" value="${escapeHtml(exp.name)}"
+                    onchange="HVAC.handleExpenseNameChange('${job.id}', '${exp.id}', this.value)"
+                    placeholder="שם הוצאה">
+                  <input type="number" class="expense-amount-input" value="${exp.amount || ''}"
+                    onchange="HVAC.handleExpenseAmountChange('${job.id}', '${exp.id}', this.value)"
+                    placeholder="0" min="0" step="any">
+                  <span class="expense-currency">₪</span>
+                  <button class="expense-delete" onclick="HVAC.handleDeleteExpense('${job.id}', '${exp.id}')">✕</button>
+                </div>
+                ${(!job.noVat && total > 0) ? `
+                  <div class="expense-with-vat" id="exp-vat-${exp.id}">
+                    <span>💡 כולל מע״מ:</span>
+                    <strong>${formatCurrency(totalWithVat)}</strong>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>`;
+
+    return `
+      <div class="header">
+        <div class="header-content">
+          <div class="header-text">
+            <h1>פרטי עבודה</h1>
+            <p>ערוך את הפרטים והוצאות</p>
+          </div>
+          <button class="back-btn" onclick="HVAC.goBack()">→</button>
+        </div>
+      </div>
+
+      <div class="job-detail">
+        <div class="vat-toggle-bar">
+          <button class="vat-toggle-btn ${job.noVat ? 'active' : ''}" onclick="HVAC.toggleNoVat('${job.id}')">
+            <span class="vat-toggle-icon">${job.noVat ? '🚫' : '💼'}</span>
+            <div class="vat-toggle-text">
+              <div class="vat-toggle-title">ללא מע״מ</div>
+              <div class="vat-toggle-sub">${job.noVat ? 'מצב פעיל - חישוב ללא מע״מ' : 'לחץ לחישוב ללא מע״מ'}</div>
+            </div>
+            <div class="vat-toggle-switch ${job.noVat ? 'on' : ''}">
+              <div class="vat-toggle-knob"></div>
+            </div>
+          </button>
+        </div>
+
+        <input type="text" class="job-name-input" value="${escapeHtml(job.name)}"
+          onchange="HVAC.handleJobNameChange('${job.id}', this.value)"
+          placeholder="שם העבודה">
+
+        <div class="job-month-bar">
+          <span class="job-month-icon">📅</span>
+          <span class="job-month-text">חודש העבודה:</span>
+          <select class="job-month-select" onchange="HVAC.handleJobMonthChange('${job.id}', this.value)">
+            ${getMonthOptionsForJob().map(m => `
+              <option value="${m}" ${getJobMonth(job) === m ? 'selected' : ''}>${escapeHtml(formatMonthLabel(m))}</option>
+            `).join('')}
+          </select>
+        </div>
+
+        <div class="section collapsible${state.collapsed['dates'] ? ' collapsed' : ''}" data-collapse="dates">
+          <div class="section-title collapsible-header" onclick="HVAC.toggleCollapse('dates')">
+            <span class="section-icon">📆</span>
+            <span>תאריכי העבודה</span>
+            <span class="collapsible-summary">${escapeHtml(formatDateRange(job.startDate, job.endDate) || 'לא הוגדרו')}</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="dates-grid">
+              ${['start', 'end'].map(dateType => {
+                const parts = getJobDateParts(job, dateType);
+                const dateValue = dateType === 'start' ? job.startDate : job.endDate;
+                const hasAnyPart = parts.day || parts.month || parts.year;
+                const icon = dateType === 'start' ? '▶️' : '⏹️';
+                const label = dateType === 'start' ? 'תחילת עבודה' : 'סיום עבודה';
+                return `
+                  <div class="date-field">
+                    <label class="date-label">${icon} ${label}</label>
+                    <div class="date-selectors">
+                      <select class="date-select" onchange="HVAC.handleDatePartChange('${job.id}', '${dateType}', 'day', this.value)">
+                        <option value="">— יום —</option>
+                        ${dayOptions(parts.day)}
+                      </select>
+                      <select class="date-select" onchange="HVAC.handleDatePartChange('${job.id}', '${dateType}', 'month', this.value)">
+                        <option value="">— חודש —</option>
+                        ${monthOptions(parts.month)}
+                      </select>
+                      <select class="date-select" onchange="HVAC.handleDatePartChange('${job.id}', '${dateType}', 'year', this.value)">
+                        <option value="">— שנה —</option>
+                        ${yearOptions(parts.year)}
+                      </select>
+                    </div>
+                    ${dateValue ? `
+                      <div class="date-pretty-row">
+                        <span class="date-pretty">${escapeHtml(formatDateLong(dateValue))}</span>
+                        <button class="date-clear-btn" onclick="HVAC.clearJobDate('${job.id}', '${dateType}')">✕ נקה</button>
+                      </div>
+                    ` : (hasAnyPart ? `
+                      <div class="date-pretty-row">
+                        <span class="date-pretty" style="color: var(--warning); background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.2);">⚠️ השלם את שלושת השדות</span>
+                        <button class="date-clear-btn" onclick="HVAC.clearJobDate('${job.id}', '${dateType}')">✕ נקה</button>
+                      </div>
+                    ` : '')}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            ${(job.startDate && job.endDate) ? `
+              <div class="dates-duration">
+                ⏱️ משך העבודה: <strong>${calcDaysBetween(job.startDate, job.endDate)} ימים</strong>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+
+        <div class="section collapsible${state.collapsed['income'] ? ' collapsed' : ''}" data-collapse="income">
+          <div class="section-title collapsible-header" onclick="HVAC.toggleCollapse('income')">
+            <span class="section-icon">💰</span>
+            <span>מחיר שגבית מהלקוח${job.noVat ? '' : ' (ללא מע״מ)'}</span>
+            <span class="collapsible-summary">${formatCurrency(c.income)}</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="income-input-wrapper">
+              <input type="number" class="income-input" value="${job.income || ''}"
+                onchange="HVAC.handleIncomeChange('${job.id}', this.value)"
+                oninput="HVAC.handleIncomeLive('${job.id}', this.value)"
+                placeholder="0" min="0" step="any">
+              <span class="currency-symbol">₪</span>
+            </div>
+            ${!job.noVat ? `
+              <div class="income-with-vat" id="income-with-vat">
+                <span class="iwv-label">💡 כולל מע״מ (${(VAT_RATE*100).toFixed(0)}%):</span>
+                <span class="iwv-value" id="iwv-value">${formatCurrency(c.income)}</span>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+
+        <div class="section collapsible${state.collapsed['expenses'] ? ' collapsed' : ''}" data-collapse="expenses">
+          <div class="section-title collapsible-header" onclick="HVAC.toggleCollapse('expenses')">
+            <span class="section-icon">📤</span>
+            <span>הוצאות (${(job.expenses || []).length})</span>
+            <span class="collapsible-summary">${formatCurrency(c.expenses)}</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapsible-content">
+            ${expensesHtml}
+            <button class="add-expense-btn" onclick="HVAC.showAddExpenseModal('${job.id}')">
+              <span style="font-size: 18px;">+</span>
+              <span>הוסף הוצאה</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section summary-section collapsible${state.collapsed['summary'] ? ' collapsed' : ''}" data-collapse="summary">
+          <div class="section-title collapsible-header" onclick="HVAC.toggleCollapse('summary')">
+            <span class="section-icon">📊</span>
+            <span>סיכום העבודה</span>
+            <span class="collapsible-summary summary-quick">${formatCurrency(c.netProfit)}</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapsible-content">
+          <div class="summary-grid">
+            <div class="summary-item">
+              <div class="summary-label">💰 הכנסה ${job.noVat ? '(ללא מע״מ)' : '(כולל מע״מ)'}</div>
+              <div class="summary-value" id="sum-income">${formatCurrency(c.income)}</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-label">📤 סה״כ הוצאות ${job.noVat ? '' : '(כולל מע״מ)'}</div>
+              <div class="summary-value" id="sum-expenses">${formatCurrency(c.expenses)}</div>
+            </div>
+            <div class="summary-item vat-item">
+              <div class="summary-label">🧾 מע״מ ${job.noVat ? '(לא רלוונטי)' : '(' + (VAT_RATE*100).toFixed(0) + '%)'}</div>
+              <div class="summary-value vat-value" id="sum-vat">${job.noVat ? '—' : formatCurrency(c.vatAmount)}</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-label">💵 הכנסה ללא מע״מ</div>
+              <div class="summary-value" id="sum-income-ex-vat">${formatCurrency(c.incomeExVat)}</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-label">💎 רווח גולמי ${job.noVat ? '' : '(כולל מע״מ)'}</div>
+              <div class="summary-value ${profitColorClass}" id="sum-profit">${formatCurrency(c.profit)}</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-label">💚 רווח נטו ${job.noVat ? '' : '(אחרי קיזוז מע״מ)'}</div>
+              <div class="summary-value ${c.netProfit >= 0 ? 'profit-positive' : 'profit-negative'}" id="sum-net-profit">${formatCurrency(c.netProfit)}</div>
+            </div>
+          </div>
+
+          <div class="profit-meter">
+            <div class="meter-header">
+              <span class="meter-label">📈 אחוז רווח נטו</span>
+              <span class="meter-percent" id="meter-percent">${c.incomeExVat > 0 ? c.netPercent.toFixed(1) + '%' : '–'}</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill ${mColor}" id="meter-fill" style="width: ${widthPct}%"></div>
+            </div>
+            <div class="vat-note">
+              ${job.noVat
+                ? '🚫 העבודה מסומנת כ"ללא מע״מ" - הסכומים נשמרים כפי שהוקלדו ללא תוספת מע״מ.'
+                : '💡 הסכומים שאתה מקליד הם <strong>ללא מע״מ</strong>. המע״מ (' + (VAT_RATE*100).toFixed(0) + '%) מתווסף אוטומטית לתצוגה ולחישובים.'}
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ============== SUPPLIER VIEWS ==============
+  function renderSupplierListView() {
+    const totals = state.suppliers.reduce((acc, s) => {
+      const bal = Number(s.balance) || 0;
+      if (bal >= 0) acc.credit += bal;
+      else acc.debt += -bal;
+      acc.items += (s.items || []).length;
+      return acc;
+    }, { credit: 0, debt: 0, items: 0 });
+
+    const noSuppliers = state.suppliers.length === 0;
+    const listHtml = noSuppliers
+      ? `<div class="empty-state">
+          <div class="empty-icon">📦</div>
+          <div class="empty-text">אין ספקים עדיין</div>
+          <div class="empty-subtext">לחץ על "הוסף ספק חדש" כדי להתחיל</div>
+        </div>`
+      : `<div class="jobs-list">
+          ${state.suppliers.map((sup, i) => {
+            const bal = Number(sup.balance) || 0;
+            const balClass = bal > 0 ? 'credit' : bal < 0 ? 'debt' : 'zero';
+            return `
+              <div class="supplier-card balance-${balClass}" style="animation-delay: ${i * 0.05}s" onclick="HVAC.openSupplier('${sup.id}')">
+                <div class="job-card-header">
+                  <div class="job-name">
+                    <span class="job-name-icon">🏪</span>
+                    <span>${escapeHtml(sup.name)}</span>
+                  </div>
+                  <button class="delete-btn" onclick="event.stopPropagation(); HVAC.showDeleteSupplierModal('${sup.id}', ${JSON.stringify(sup.name).replace(/"/g, '&quot;')})">🗑️</button>
+                </div>
+                <div class="job-stats">
+                  <div class="job-stat">
+                    <div class="job-stat-label">📋 פריטים במחירון</div>
+                    <div class="job-stat-value">${(sup.items || []).length}</div>
+                  </div>
+                  <div class="job-stat">
+                    <div class="job-stat-label">${bal > 0 ? '💰 יתרת זכות' : bal < 0 ? '📝 יתרת חובה' : '⚖️ יתרה'}</div>
+                    <div class="job-stat-value ${bal > 0 ? 'income' : bal < 0 ? 'expense' : ''}">${formatCurrency(Math.abs(bal))}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>`;
+
+    return `
+      <div class="header">
+        <div class="header-content">
+          <div class="header-text">
+            <h1>ניהול ספקים</h1>
+            <p>מחירון, חובות וזכויות</p>
+          </div>
+          <div class="header-icon">📦</div>
+        </div>
+      </div>
+
+      ${renderTabBar()}
+
+      <div class="stats-wrapper collapsible${state.collapsed['sup-stats'] ? ' collapsed' : ''}" data-collapse="sup-stats">
+        <div class="stats-wrapper-header collapsible-header" onclick="HVAC.toggleCollapse('sup-stats')">
+          <span class="section-icon">📊</span>
+          <span class="stats-wrapper-title">סטטיסטיקות ספקים</span>
+          <span class="stats-wrapper-sub">${state.suppliers.length} ספקים</span>
+          <span class="collapse-arrow">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <div class="stats-bar">
+            <div class="stat-card">
+              <div class="stat-label">🏪 ספקים</div>
+              <div class="stat-value blue">${state.suppliers.length}</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">💰 סה״כ זכויות</div>
+              <div class="stat-value green">${formatCurrency(totals.credit)}</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">📝 סה״כ חובות</div>
+              <div class="stat-value" style="color: var(--danger);">${formatCurrency(totals.debt)}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="add-job-btn" onclick="HVAC.showAddSupplierModal()">
+        <span class="plus-icon">+</span>
+        <span>הוסף ספק חדש</span>
+      </button>
+
+      ${listHtml}
+    `;
+  }
+
+  function renderSupplierDetailView() {
+    const sup = state.suppliers.find(s => s.id === state.currentSupplierId);
+    if (!sup) {
+      state.view = 'supplier-list';
+      return renderSupplierListView();
+    }
+    const bal = Number(sup.balance) || 0;
+    const balClass = bal > 0 ? 'credit' : bal < 0 ? 'debt' : 'zero';
+    const items = sup.items || [];
+
+    const itemsHtml = items.length === 0
+      ? `<div style="text-align:center; padding: 24px 12px; color: var(--text-muted); font-size: 14px;">
+          <div style="font-size: 36px; margin-bottom: 8px; opacity: 0.4;">📋</div>
+          <div>אין פריטים במחירון. הוסף פריט ראשון.</div>
+        </div>`
+      : `<div class="expenses-list">
+          ${items.map((item, i) => `
+            <div class="expense-item supplier-item-row" style="animation-delay: ${i * 0.04}s">
+              <div class="expense-main-row">
+                <div class="expense-icon" style="background: rgba(74, 144, 226, 0.12); color: var(--primary);">📋</div>
+                <input type="text" class="expense-name-input" value="${escapeHtml(item.name)}"
+                  onchange="HVAC.handleSupplierItemNameChange('${sup.id}', '${item.id}', this.value)"
+                  placeholder="שם הפריט">
+                <input type="number" class="expense-amount-input" value="${item.price || ''}"
+                  onchange="HVAC.handleSupplierItemPriceChange('${sup.id}', '${item.id}', this.value)"
+                  placeholder="0" min="0" step="any" style="color: var(--primary);">
+                <span class="expense-currency" style="color: var(--primary);">₪</span>
+                <button class="expense-delete" onclick="HVAC.handleDeleteSupplierItem('${sup.id}', '${item.id}')">✕</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+
+    return `
+      <div class="header">
+        <div class="header-content">
+          <div class="header-text">
+            <h1>פרטי ספק</h1>
+            <p>ערוך מחירון ויתרה</p>
+          </div>
+          <button class="back-btn" onclick="HVAC.goBackToSuppliers()">→</button>
+        </div>
+      </div>
+
+      <div class="job-detail">
+        <input type="text" class="job-name-input" value="${escapeHtml(sup.name)}"
+          onchange="HVAC.handleSupplierNameChange('${sup.id}', this.value)"
+          placeholder="שם הספק">
+
+        <div class="section balance-section ${balClass} collapsible${state.collapsed['balance'] ? ' collapsed' : ''}" data-collapse="balance">
+          <div class="section-title collapsible-header" onclick="HVAC.toggleCollapse('balance')">
+            <span class="section-icon">💳</span>
+            <span>יתרה ${bal > 0 ? '(זכות)' : bal < 0 ? '(חוב)' : ''}</span>
+            <span class="collapsible-summary ${bal > 0 ? 'positive' : bal < 0 ? 'negative' : ''}">${bal !== 0 ? (bal > 0 ? '+' : '-') + formatCurrency(Math.abs(bal)) : '₪0'}</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapsible-content">
+            <div class="balance-display">
+              <div class="balance-amount ${balClass}">${formatCurrency(Math.abs(bal))}</div>
+              <div class="balance-status">
+                ${bal > 0 ? '✓ יש לך זכות בחנות' : bal < 0 ? '⚠️ אתה חייב לחנות' : 'אין יתרה פתוחה'}
+              </div>
+            </div>
+            <div class="balance-actions">
+              <button class="balance-btn credit-btn" onclick="HVAC.showAdjustBalanceModal('${sup.id}', 'credit')">
+                <span>➕</span><span>הוסף זכות</span>
+              </button>
+              <button class="balance-btn debt-btn" onclick="HVAC.showAdjustBalanceModal('${sup.id}', 'debt')">
+                <span>➖</span><span>הוסף חוב</span>
+              </button>
+              <button class="balance-btn edit-btn" onclick="HVAC.showSetBalanceModal('${sup.id}')">
+                <span>✏️</span><span>עדכן ישירות</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section collapsible${state.collapsed['items'] ? ' collapsed' : ''}" data-collapse="items">
+          <div class="section-title collapsible-header" onclick="HVAC.toggleCollapse('items')">
+            <span class="section-icon">📋</span>
+            <span>מחירון פריטים (${items.length})</span>
+            <span class="collapsible-summary">${items.length} פריטים</span>
+            <span class="collapse-arrow">▼</span>
+          </div>
+          <div class="collapsible-content">
+            ${itemsHtml}
+            <button class="add-expense-btn" onclick="HVAC.showAddItemModal('${sup.id}')">
+              <span style="font-size: 18px;">+</span>
+              <span>הוסף פריט למחירון</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ============== HANDLERS ==============
+  function openJob(id) {
+    state.currentJobId = id;
+    state.view = 'detail';
+    render();
+  }
+
+  function goBack() {
+    state.view = 'list';
+    state.currentJobId = null;
+    render();
+  }
+
+  function handleJobNameChange(jobId, value) {
+    const trimmed = value.trim() || 'עבודה ללא שם';
+    updateJob(jobId, { name: trimmed });
+    showToast('שם עודכן', 'success');
+  }
+
+  function handleIncomeChange(jobId, value) {
+    updateJob(jobId, { income: Number(value) || 0 });
+    pulseSummary();
+  }
+
+  function handleIncomeLive(jobId, value) {
+    const job = state.jobs.find(j => j.id === jobId);
+    if (!job) return;
+    job.income = Number(value) || 0;
+    updateSummaryLive(job);
+    // עדכון תווית "כולל מע״מ" מתחת לשדה ההכנסה
+    const iwv = document.getElementById('iwv-value');
+    if (iwv) {
+      const c = calcJob(job);
+      iwv.textContent = formatCurrency(c.income);
+    }
+  }
+
+  function handleExpenseNameChange(jobId, expId, value) {
+    updateExpense(jobId, expId, { name: value.trim() || 'הוצאה' });
+  }
+
+  function updateExpenseWithVatBadge(job, exp) {
+    const badge = document.getElementById('exp-vat-' + exp.id);
+    if (!badge) {
+      // Badge לא קיים כי הסכום היה 0 או noVat - נדרש render מלא להופעתו
+      return;
+    }
+    const total = getExpenseAmount(exp);
+    if (job.noVat || total <= 0) {
+      badge.style.display = 'none';
+    } else {
+      badge.style.display = '';
+      const strong = badge.querySelector('strong');
+      if (strong) strong.textContent = formatCurrency(total * (1 + VAT_RATE));
+    }
+  }
+
+  function handleExpenseAmountChange(jobId, expId, value) {
+    updateExpense(jobId, expId, { amount: Number(value) || 0 });
+    const job = state.jobs.find(j => j.id === jobId);
+    const exp = job.expenses.find(e => e.id === expId);
+    const hadBadge = !!document.getElementById('exp-vat-' + expId);
+    const shouldShow = !job.noVat && getExpenseAmount(exp) > 0;
+    if (hadBadge !== shouldShow) {
+      render();
+      return;
+    }
+    updateExpenseWithVatBadge(job, exp);
+    updateSummaryLive(job);
+  }
+
+  function handlePricePerMeterChange(jobId, expId, value) {
+    updateExpense(jobId, expId, { pricePerMeter: Number(value) || 0 });
+    const job = state.jobs.find(j => j.id === jobId);
+    const exp = job.expenses.find(e => e.id === expId);
+    const totalEl = document.getElementById('meter-total-' + expId);
+    if (totalEl) totalEl.textContent = formatCurrency(getExpenseAmount(exp));
+    const hadBadge = !!document.getElementById('exp-vat-' + expId);
+    const shouldShow = !job.noVat && getExpenseAmount(exp) > 0;
+    if (hadBadge !== shouldShow) {
+      render();
+      return;
+    }
+    updateExpenseWithVatBadge(job, exp);
+    updateSummaryLive(job);
+  }
+
+  function handleMetersChange(jobId, expId, value) {
+    updateExpense(jobId, expId, { meters: Number(value) || 0 });
+    const job = state.jobs.find(j => j.id === jobId);
+    const exp = job.expenses.find(e => e.id === expId);
+    const totalEl = document.getElementById('meter-total-' + expId);
+    if (totalEl) totalEl.textContent = formatCurrency(getExpenseAmount(exp));
+    const hadBadge = !!document.getElementById('exp-vat-' + expId);
+    const shouldShow = !job.noVat && getExpenseAmount(exp) > 0;
+    if (hadBadge !== shouldShow) {
+      render();
+      return;
+    }
+    updateExpenseWithVatBadge(job, exp);
+    updateSummaryLive(job);
+  }
+
+  function handleDeleteExpense(jobId, expId) {
+    deleteExpense(jobId, expId);
+    render();
+    showToast('הוצאה נמחקה', 'success');
+  }
+
+  function updateSummaryLive(job) {
+    if (!job) return;
+    const c = calcJob(job);
+    const widthPct = Math.max(0, Math.min(100, c.netPercent));
+    const mColor = meterColor(c.netPercent, c.incomeExVat > 0);
+
+    const elIncome = document.getElementById('sum-income');
+    const elExp = document.getElementById('sum-expenses');
+    const elVat = document.getElementById('sum-vat');
+    const elIncomeExVat = document.getElementById('sum-income-ex-vat');
+    const elProfit = document.getElementById('sum-profit');
+    const elNetProfit = document.getElementById('sum-net-profit');
+    const elPct = document.getElementById('meter-percent');
+    const elFill = document.getElementById('meter-fill');
+
+    if (elIncome) elIncome.textContent = formatCurrency(c.income);
+    if (elExp) elExp.textContent = formatCurrency(c.expenses);
+    if (elVat) elVat.textContent = formatCurrency(c.vatAmount);
+    if (elIncomeExVat) elIncomeExVat.textContent = formatCurrency(c.incomeExVat);
+    if (elProfit) {
+      elProfit.textContent = formatCurrency(c.profit);
+      elProfit.className = 'summary-value ' + (c.profit >= 0 ? 'profit-positive' : 'profit-negative');
+    }
+    if (elNetProfit) {
+      elNetProfit.textContent = formatCurrency(c.netProfit);
+      elNetProfit.className = 'summary-value ' + (c.netProfit >= 0 ? 'profit-positive' : 'profit-negative');
+    }
+    if (elPct) elPct.textContent = c.incomeExVat > 0 ? c.netPercent.toFixed(1) + '%' : '–';
+    if (elFill) {
+      elFill.style.width = widthPct + '%';
+      elFill.className = 'meter-fill ' + mColor;
+    }
+  }
+
+  function pulseSummary() {
+    ['sum-income', 'sum-expenses', 'sum-vat', 'sum-income-ex-vat', 'sum-profit', 'sum-net-profit', 'meter-percent'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('pulse');
+        void el.offsetWidth;
+        el.classList.add('pulse');
+      }
+    });
+  }
+
+  // ============== RENDER ==============
+  function render() {
+    const app = document.getElementById('app');
+    if (state.activeTab === 'suppliers') {
+      app.innerHTML = state.view === 'supplier-detail' ? renderSupplierDetailView() : renderSupplierListView();
+    } else {
+      app.innerHTML = state.view === 'detail' ? renderDetailView() : renderListView();
+    }
+  }
+
+  // ============== EXPOSE API ==============
+  window.HVAC = {
+    // Jobs
+    showAddJobModal,
+    confirmAddJob,
+    showDeleteJobModal,
+    confirmDeleteJob,
+    showAddExpenseModal,
+    confirmAddExpense,
+    switchExpenseType,
+    updateMeterCalc,
+    closeModal,
+    openJob,
+    goBack,
+    selectMonth,
+    toggleNoVat,
+    toggleCollapse,
+    handleJobNameChange,
+    handleJobMonthChange,
+    handleJobStartDateChange,
+    handleJobEndDateChange,
+    handleDatePartChange,
+    clearJobDate,
+    handleIncomeChange,
+    handleIncomeLive,
+    handleExpenseNameChange,
+    handleExpenseAmountChange,
+    handlePricePerMeterChange,
+    handleMetersChange,
+    handleDeleteExpense,
+    // Tabs
+    switchTab,
+    // Suppliers
+    showAddSupplierModal,
+    confirmAddSupplier,
+    showDeleteSupplierModal,
+    confirmDeleteSupplier,
+    showAddItemModal,
+    confirmAddItem,
+    showAdjustBalanceModal,
+    confirmAdjustBalance,
+    showSetBalanceModal,
+    confirmSetBalance,
+    openSupplier,
+    goBackToSuppliers,
+    handleSupplierNameChange,
+    handleSupplierItemNameChange,
+    handleSupplierItemPriceChange,
+    handleDeleteSupplierItem
+  };
+
+  // ============== INIT ==============
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // עדכון אוטומטי של תווית "היום" - בודק כל דקה אם השתנה היום
+  setInterval(() => {
+    const today = new Date().getDate();
+    if (today !== _lastDayChecked) {
+      _lastDayChecked = today;
+      // עדכון רק במסך הראשי כדי לא להפריע לעריכה
+      if (state.view === 'list' || state.view === 'supplier-list') {
+        render();
+      }
+    }
+  }, 60000);
+
+  loadJobs();
+  loadSuppliers();
+  render();
+})();
+</script>
+</body>
+</html>

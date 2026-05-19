@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where python *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(py --version)",
+      "Bash(mkdir -p \"C:/Users/YAIR/AppData/Roaming/npm\" 2>&1)",
+      "Bash(npm --version)",
+      "Bash(node -e \"console.log\\(require\\('crypto'\\).randomBytes\\(48\\).toString\\('hex'\\)\\)\")",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/login)",
+      "Bash(curl -s -X POST http://localhost:3000/api/auth/register -H \"Content-Type: application/json\" -d '{\"email\":\"test@test.com\",\"password\":\"test123\",\"name\":\"בדיקה\"}' -w \"\\\\nHTTP %{http_code}\\\\n\")",
+      "Bash(cd /tmp)",
+      "Bash(curl -s -c cookies.txt -X POST http://localhost:3000/api/auth/login -H \"Content-Type: application/json\" -d '{\"email\":\"test@test.com\",\"password\":\"test123\"}' -w \"\\\\nLOGIN %{http_code}\\\\n\")",
+      "Bash(curl -s -b cookies.txt -X POST http://localhost:3000/api/jobs -H \"Content-Type: application/json\" -d '{\"name\":\"בדיקת עבודה\",\"month\":\"2026-05\"}' -w \"\\\\nCREATE-JOB %{http_code}\\\\n\")",
+      "Bash(curl -s -b cookies.txt http://localhost:3000/api/jobs -w \"\\\\nGET-JOBS %{http_code}\\\\n\")",
+      "Bash(node -e 'const{PrismaClient}=require\\('\\\\''@prisma/client'\\\\''\\);const p=new PrismaClient\\(\\);p.user.deleteMany\\({where:{email:'\\\\''test@test.com'\\\\''}}\\).then\\(r=>{console.log\\('\\\\''נמחקו משתמשי בדיקה:'\\\\'',r.count\\);return p.$disconnect\\(\\)}\\)')",
+      "Bash(gh repo *)",
+      "WebFetch(domain:github.com)",
+      "Bash(npx prisma *)",
+      "Bash(curl -s -o /dev/null -w \"Studio: %{http_code}\\\\n\" http://localhost:5555)",
+      "Bash(curl -s -o /dev/null -w \"App: %{http_code}\\\\n\" http://localhost:3000/login)",
+      "Bash(node -e 'const{PrismaClient}=require\\('\\\\''@prisma/client'\\\\''\\);const p=new PrismaClient\\(\\);p.user.findFirst\\(\\).then\\(u=>{console.log\\('\\\\''First user fields:'\\\\'', u ? Object.keys\\(u\\) : '\\\\''no users'\\\\''\\);return p.$disconnect\\(\\)}\\)')",
+      "Bash(node -e 'const{PrismaClient}=require\\('\\\\''@prisma/client'\\\\''\\);const p=new PrismaClient\\(\\);p.user.findMany\\({select:{id:true,email:true,name:true,isAdmin:true,createdAt:true}}\\).then\\(us=>{console.log\\(JSON.stringify\\(us,null,2\\)\\);return p.$disconnect\\(\\)}\\)')",
+      "Bash(node -e 'const{PrismaClient}=require\\('\\\\''@prisma/client'\\\\''\\);const p=new PrismaClient\\(\\);\\(async\\(\\)=>{for\\(let i=0;i<3;i++\\){try{const us=await p.user.findMany\\({select:{id:true,email:true,name:true,isAdmin:true,createdAt:true}}\\);console.log\\(JSON.stringify\\(us,null,2\\)\\);break}catch\\(e\\){if\\(i===2\\)throw e;await new Promise\\(r=>setTimeout\\(r,3000\\)\\)}}await p.$disconnect\\(\\)}\\)\\(\\)')",
+      "Bash(node scripts/make-admin.js yair1230004@walla.com)",
+      "Bash(node -e 'const{PrismaClient}=require\\('\\\\''@prisma/client'\\\\''\\);const bcrypt=require\\('\\\\''bcryptjs'\\\\''\\);const p=new PrismaClient\\(\\);\\(async\\(\\)=>{const newPw='\\\\''Yair2026!'\\\\'';const h=await bcrypt.hash\\(newPw,10\\);const u=await p.user.update\\({where:{email:'\\\\''yair1230004@walla.com'\\\\''},data:{password:h}}\\);console.log\\('\\\\''OK email:'\\\\'',u.email\\);console.log\\('\\\\''NEW PASSWORD:'\\\\'',newPw\\);await p.$disconnect\\(\\)}\\)\\(\\)')"
+    ]
+  }
+}

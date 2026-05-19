@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="א.ל מזגנים - שירותי התקנה, תיקון ותחזוקה למזגנים. שירות מקצועי, מהיר ואמין בכל רחבי הארץ." />
+  <title>א.ל מזגנים | התקנה · תיקון · תחזוקה</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%2300b4d8'/><stop offset='1' stop-color='%230a2540'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><path d='M12 38h40M12 30h40M12 22h40' stroke='white' stroke-width='3' stroke-linecap='round'/><circle cx='32' cy='48' r='4' fill='%2300b4d8' stroke='white' stroke-width='2'/></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0a2540;
+      --primary-light: #143a63;
+      --accent: #00b4d8;
+      --accent-light: #48cae4;
+      --accent-deep: #0096b8;
+      --accent-warm: #f77f00;
+      --accent-warm-deep: #d96900;
+      --bg: #f8fafc;
+      --bg-alt: #eef4f9;
+      --text: #1a1a2e;
+      --text-muted: #5a6478;
+      --white: #ffffff;
+      --border: #e3e9f0;
+      --shadow-sm: 0 2px 8px rgba(10, 37, 64, 0.06);
+      --shadow-md: 0 8px 24px rgba(10, 37, 64, 0.1);
+      --shadow-lg: 0 20px 50px rgba(10, 37, 64, 0.15);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --transition: 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 16px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--accent-warm);
+      color: white;
+      box-shadow: 0 8px 20px rgba(247, 127, 0, 0.35);
+    }
+    .btn-primary:hover {
+      background: var(--accent-warm-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(247, 127, 0, 0.45);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border-color: rgba(255,255,255,0.5);
+    }
+    .btn-secondary:hover {
+      background: white;
+      color: var(--primary);
+      border-color: white;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 6px 16px rgba(0, 180, 216, 0.3);
+    }
+    .btn-accent:hover {
+      background: var(--accent-deep);
+      transform: translateY(-2px);
+    }
+    .btn-whatsapp {
+      background: #25d366;
+      color: white;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+    }
+    .btn-whatsapp:hover {
+      background: #1ebe57;
+      transform: translateY(-2px);
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 1000;
+      transition: all var(--transition);
+      padding: 18px 0;
+    }
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .logo-svg { width: 52px; height: 52px; }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .logo-text .brand {
+      font-size: 22px;
+      font-weight: 900;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+    .logo-text .tagline {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-light);
+      margin-top: 3px;
+    }
+    .navbar.scrolled .logo-text .brand { color: var(--primary); }
+    .navbar.scrolled .logo-text .tagline { color: var(--accent-deep); }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-menu a {
+      display: inline-block;
+      padding: 10px 16px;
+      font-weight: 500;
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.92);
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
+      position: relative;
+    }
+    .nav-menu a:hover { color: var(--accent-light); }
+    .navbar.scrolled .nav-menu a { color: var(--text); }
+    .navbar.scrolled .nav-menu a:hover { color: var(--accent-deep); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      background: var(--accent-warm);
+      color: white !important;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 6px 18px rgba(247, 127, 0, 0.35);
+      transition: all var(--transition);
+    }
+    .nav-cta:hover {
+      background: var(--accent-warm-deep) !important;
+      color: white !important;
+      transform: translateY(-2px);
+    }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .hamburger span + span { margin-top: 6px; }
+    .navbar.scrolled .hamburger span { background: var(--primary); }
+    .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      background:
+        linear-gradient(135deg, rgba(10, 37, 64, 0.92) 0%, rgba(0, 96, 130, 0.88) 100%),
+        url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1600&q=80') center/cover;
+      color: white;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -10%;
+      width: 60%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0, 180, 216, 0.25) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: rgba(0, 180, 216, 0.18);
+      border: 1px solid rgba(0, 180, 216, 0.4);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 22px;
+      animation: fadeInUp 0.7s ease 0.1s both;
+    }
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #4ade80;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 64px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -1px;
+      margin-bottom: 22px;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(17px, 2.2vw, 21px);
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 36px;
+      max-width: 620px;
+      animation: fadeInUp 0.8s ease 0.35s both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.5s both;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.7s both;
+    }
+    .hero-stat .num {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--accent-light);
+      line-height: 1;
+    }
+    .hero-stat .label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.75);
+      margin-top: 6px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: floaty 2s ease-in-out infinite;
+    }
+    .scroll-hint svg { width: 22px; height: 22px; }
+
+    /* ===== Sections ===== */
+    section { padding: 90px 0; }
+    section.alt-bg { background: var(--bg-alt); }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px;
+    }
+    .section-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(0, 180, 216, 0.1);
+      color: var(--accent-deep);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+      color: var(--primary);
+    }
+    .section-head p {
+      font-size: 17px;
+      color: var(--text-muted);
+    }
+
+    /* ===== Services ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px 26px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      margin-bottom: 20px;
+      transition: all var(--transition);
+    }
+    .service-card:hover .service-icon {
+      transform: rotate(-8deg) scale(1.1);
+    }
+    .service-icon svg { width: 30px; height: 30px; }
+    .service-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* ===== Why Us ===== */
+    .why-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .why-image {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4/5;
+    }
+    .why-image img { width: 100%; height: 100%; object-fit: cover; }
+    .why-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,180,216,0.15), transparent 50%);
+    }
+    .why-image .floating-badge {
+      position: absolute;
+      bottom: 26px;
+      right: 26px;
+      background: white;
+      padding: 16px 22px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .floating-badge .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .floating-badge .text-block .top {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .floating-badge .text-block .bot {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .why-content .section-tag { margin-bottom: 14px; }
+    .why-content h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+      line-height: 1.18;
+    }
+    .why-content > p {
+      color: var(--text-muted);
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .why-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      transition: all var(--transition);
+    }
+    .why-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .why-card .ic {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(0, 180, 216, 0.12);
+      color: var(--accent-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .why-card .ic svg { width: 22px; height: 22px; }
+    .why-card h4 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .why-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ===== Process Timeline ===== */
+    .process-wrap {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      position: relative;
+    }
+    .process-wrap::before {
+      content: '';
+      position: absolute;
+      top: 38px;
+      right: 8%;
+      left: 8%;
+      height: 2px;
+      background: repeating-linear-gradient(to right, var(--accent) 0 8px, transparent 8px 16px);
+      z-index: 0;
+    }
+    .process-step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      background: var(--bg-alt);
+      padding: 0 8px;
+    }
+    .process-step .num {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid var(--accent);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .process-step:hover .num {
+      background: var(--accent);
+      color: white;
+      transform: scale(1.08);
+    }
+    .process-step h4 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .process-step p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ===== Gallery ===== */
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 10px 22px;
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+    .filter-btn:hover { color: var(--accent-deep); border-color: var(--accent); }
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4/3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+    }
+    .gallery-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 37, 64, 0.92) 0%, rgba(10, 37, 64, 0.2) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+      opacity: 0;
+      transition: opacity var(--transition);
+      color: white;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay .cat {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 12px;
+      background: var(--accent);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .gallery-overlay h4 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .gallery-overlay p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .gallery-item.hide { display: none; }
+
+    /* ===== Testimonials ===== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .testimonial {
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      position: relative;
+      transition: all var(--transition);
+    }
+    .testimonial:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .testimonial::before {
+      content: '"';
+      position: absolute;
+      top: -8px;
+      right: 22px;
+      font-size: 90px;
+      color: var(--accent);
+      opacity: 0.18;
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+    .stars { display: flex; gap: 3px; margin-bottom: 14px; color: #f59e0b; }
+    .stars svg { width: 18px; height: 18px; fill: currentColor; }
+    .testimonial .quote {
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+    .testimonial .person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+    .person .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .person .info .name {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 16px;
+    }
+    .person .info .city {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ===== Contact ===== */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 36px;
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 0;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .contact-info {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      padding: 44px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-info::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 80%;
+      height: 80%;
+      background: radial-gradient(circle, rgba(0, 180, 216, 0.25), transparent 60%);
+    }
+    .contact-info > * { position: relative; z-index: 1; }
+    .contact-info h3 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .contact-info > p {
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 30px;
+      font-size: 15px;
+    }
+    .contact-list { list-style: none; margin-bottom: 28px; }
+    .contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .contact-list li:last-child { border-bottom: 0; }
+    .contact-list .ic {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(0, 180, 216, 0.2);
+      color: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-list .ic svg { width: 20px; height: 20px; }
+    .contact-list .label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 2px;
+    }
+    .contact-list .val {
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+    }
+    .contact-list a.val:hover { color: var(--accent-light); }
+
+    .contact-form {
+      padding: 44px 40px;
+    }
+    .contact-form h3 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .contact-form > p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 26px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      transition: all var(--transition);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      font-size: 17px;
+      margin-top: 8px;
+    }
+    .form-success {
+      display: none;
+      padding: 16px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #6ee7b7;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .form-success.show { display: block; animation: fadeInUp 0.5s ease; }
+
+    /* ===== Footer ===== */
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.75);
+      padding: 70px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 50px;
+    }
+    .footer-brand .logo .logo-text .brand { color: white; }
+    .footer-brand .logo .logo-text .tagline { color: var(--accent-light); }
+    .footer-brand p {
+      margin-top: 18px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      max-width: 320px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: all var(--transition);
+    }
+    .footer-social a:hover {
+      background: var(--accent);
+      transform: translateY(-3px);
+    }
+    .footer-social svg { width: 18px; height: 18px; }
+
+    .footer-col h5 {
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 11px; font-size: 14.5px; }
+    .footer-col a:hover { color: var(--accent-light); }
+    .footer-col li.with-ic {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .footer-col li.with-ic svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-light);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    /* ===== Floating WhatsApp ===== */
+    .float-wa {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25d366;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      transition: all var(--transition);
+      animation: pulse 2.4s infinite;
+    }
+    .float-wa:hover { transform: scale(1.1); }
+    .float-wa svg { width: 30px; height: 30px; }
+
+    /* ===== Animations ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); }
+      50% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4), 0 0 0 14px rgba(37, 211, 102, 0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .why-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .why-image { aspect-ratio: 16/10; max-width: 600px; margin: 0 auto; }
+      .process-wrap { grid-template-columns: repeat(3, 1fr); row-gap: 36px; }
+      .process-wrap::before { display: none; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-menu, .nav-cta-wrap { display: none; }
+      .nav-menu.active {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 72px;
+        right: 0;
+        left: 0;
+        background: white;
+        padding: 22px;
+        box-shadow: var(--shadow-md);
+        gap: 4px;
+        align-items: stretch;
+      }
+      .nav-menu.active a {
+        color: var(--text);
+        padding: 14px 18px;
+        border-radius: var(--radius-sm);
+        font-size: 16px;
+      }
+      .nav-menu.active a:hover { background: var(--bg-alt); }
+      .nav-menu.active .mobile-cta {
+        margin-top: 8px;
+        background: var(--accent-warm);
+        color: white !important;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .hero { padding: 110px 0 70px; min-height: auto; }
+      .hero-stats { gap: 28px; margin-top: 40px; }
+      .hero-stat .num { font-size: 30px; }
+      .scroll-hint { display: none; }
+
+      section { padding: 60px 0; }
+      .section-head { margin-bottom: 40px; }
+
+      .why-grid { grid-template-columns: 1fr; }
+      .process-wrap { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .contact-form, .contact-info { padding: 32px 24px; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; padding-bottom: 36px; }
+      .footer-bottom { justify-content: center; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 18px; }
+      .process-wrap { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .float-wa { width: 54px; height: 54px; bottom: 18px; left: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="א.ל מזגנים - דף הבית">
+        <!-- Custom SVG Logo -->
+        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00b4d8"/>
+              <stop offset="100%" stop-color="#0a2540"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#logoGrad)"/>
+          <!-- AC vents (horizontal lines) -->
+          <path d="M14 22 L50 22 M14 30 L50 30 M14 38 L50 38" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          <!-- Cool air drop -->
+          <circle cx="32" cy="49" r="4" fill="#00b4d8" stroke="white" stroke-width="2"/>
+          <!-- Snowflake accent -->
+          <path d="M48 12 L52 16 M52 12 L48 16" stroke="#48cae4" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="logo-text">
+          <span class="brand">א.ל מזגנים</span>
+          <span class="tagline">התקנה · תיקון · תחזוקה</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home">ראשי</a></li>
+          <li><a href="#services">שירותים</a></li>
+          <li><a href="#why">למה אנחנו</a></li>
+          <li><a href="#process">תהליך</a></li>
+          <li><a href="#gallery">גלריה</a></li>
+          <li><a href="#testimonials">המלצות</a></li>
+          <li><a href="#contact">צור קשר</a></li>
+          <li class="mobile-cta-wrap"><a href="#contact" class="mobile-cta">📞 קבל הצעת מחיר</a></li>
+        </ul>
+      </nav>
+
+      <a href="#contact" class="nav-cta nav-cta-wrap">
+        <span>📞</span>
+        <span>קבל הצעת מחיר</span>
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="פתח תפריט">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span>זמינים עכשיו · שירות מהיר תוך 24 שעות</span>
+        </div>
+        <h1>מיזוג אוויר <span class="accent">מקצועי</span><br>שאפשר לסמוך עליו</h1>
+        <p class="hero-sub">התקנה, תיקון ותחזוקה למזגנים ומערכות מיזוג — לבית, למשרד ולעסק. שירות אישי, מהיר ואמין עם אחריות מלאה על כל עבודה.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            <span>צור קשר עכשיו</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </a>
+          <a href="#gallery" class="btn btn-secondary">הפרויקטים שלנו</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num">+15</div>
+            <div class="label">שנות ניסיון</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">+2,400</div>
+            <div class="label">לקוחות מרוצים</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">24/6</div>
+            <div class="label">זמינות שירות</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">100%</div>
+            <div class="label">אחריות מלאה</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>גלול למטה</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">השירותים שלנו</span>
+        <h2>פתרונות מיזוג אוויר מקצה לקצה</h2>
+        <p>כל מה שאתם צריכים כדי לשמור על מזג אוויר מושלם בבית או בעסק — תחת קורת גג אחת.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="8" rx="2"/><path d="M6 14v2M12 14v3M18 14v2"/></svg>
+          </div>
+          <h3>התקנת מזגנים</h3>
+          <p>התקנה מקצועית של מזגנים ביתיים, מיני-מרכזיים ותעשייתיים — עם אחריות יצרן וביצוע מהיר.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>תיקון ואבחון</h3>
+          <p>שירות תיקונים מהיר לכל סוגי המזגנים — אבחון מדויק, חלפים מקוריים וטכנאי מנוסה שמגיע אליכם הביתה.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l3 12h12l3-12M5 6V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2M9 11v4M15 11v4"/></svg>
+          </div>
+          <h3>ניקוי ותחזוקה</h3>
+          <p>טיפול תקופתי המאריך חיי המזגן, מוריד בחשבון החשמל ושומר על אוויר נקי ובריא בבית.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2v20M5 5l14 14M19 5L5 19"/></svg>
+          </div>
+          <h3>מערכות מרכזיות</h3>
+          <p>תכנון, אספקה והתקנה של מערכות מיזוג מרכזיות לבתים פרטיים, בנייני משרדים ועסקים.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHY US ========== -->
+  <section class="alt-bg" id="why">
+    <div class="container">
+      <div class="why-wrap">
+        <div class="why-image reveal">
+          <img src="https://images.unsplash.com/photo-1631545806609-2f64db839ea4?w=800&q=80" alt="טכנאי מקצועי מתקין מזגן" />
+          <div class="floating-badge">
+            <div class="icon">★</div>
+            <div class="text-block">
+              <div class="top">4.9 / 5</div>
+              <div class="bot">דירוג ממוצע מ-2,400+ לקוחות</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-content">
+          <span class="section-tag">למה לבחור בנו?</span>
+          <h2>היתרונות שעושים את ההבדל</h2>
+          <p>אנחנו לא עוד חברת מיזוג — אנחנו השותפים שלכם לאוויר נעים בבית ובעסק. אצלנו תקבלו טיפול אישי מתחילת התהליך ועד אחרי ההתקנה.</p>
+
+          <div class="why-grid">
+            <div class="why-card reveal">
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 7v6c0 5 8 9 8 9s8-4 8-9V7l-8-5z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <h4>ניסיון של שנים</h4>
+              <p>למעלה מ-15 שנות ניסיון בכל סוגי המערכות.</p>
+            </div>
+
+            <div class="why-card reveal">
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              </div>
+              <h4>אחריות מלאה</h4>
+              <p>אחריות על כל עבודה ועל החלפים שמותקנים.</p>
+            </div>
+
+            <div class="why-card reveal">
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <h4>מחירים שקופים</h4>
+              <p>הצעת מחיר ברורה ללא הפתעות או עלויות נסתרות.</p>
+            </div>
+
+            <div class="why-card reveal">
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h4>שירות אחרי מכירה</h4>
+              <p>זמינים גם אחרי ההתקנה לכל שאלה או תקלה.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROCESS ========== -->
+  <section id="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">איך זה עובד?</span>
+        <h2>תהליך פשוט, ברור ויעיל</h2>
+        <p>5 שלבים פשוטים מהשיחה הראשונה ועד שהמזגן עובד אצלכם בבית.</p>
+      </div>
+
+      <div class="process-wrap">
+        <div class="process-step reveal">
+          <div class="num">1</div>
+          <h4>יצירת קשר</h4>
+          <p>שיחת טלפון או הודעה — נשמע אתכם ונבין מה אתם צריכים.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="num">2</div>
+          <h4>אבחון והערכה</h4>
+          <p>ביקור באתר ובדיקה מקצועית של המקום והדרישות.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="num">3</div>
+          <h4>הצעת מחיר</h4>
+          <p>הצעה מפורטת ושקופה ללא הפתעות, התאמה אישית לתקציב.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="num">4</div>
+          <h4>ביצוע והתקנה</h4>
+          <p>התקנה מקצועית במועד שנקבע — מהר, נקי וביעילות.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="num">5</div>
+          <h4>בדיקה ואחריות</h4>
+          <p>בדיקת איכות סופית, מתן הסבר ותעודת אחריות בכתב.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY ========== -->
+  <section class="alt-bg" id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">פרויקטים נבחרים</span>
+        <h2>הפרויקטים שלנו מדברים בעד עצמם</h2>
+        <p>מבחר התקנות שביצענו ברחבי הארץ — לבתים פרטיים, דירות ועסקים.</p>
+      </div>
+
+      <div class="gallery-filters reveal">
+        <button class="filter-btn active" data-filter="all">הכל</button>
+        <button class="filter-btn" data-filter="apt">דירות</button>
+        <button class="filter-btn" data-filter="house">בתים פרטיים</button>
+        <button class="filter-btn" data-filter="biz">עסקים</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item reveal" data-cat="house">
+          <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="התקנת מזגן בבית פרטי" />
+          <div class="gallery-overlay">
+            <span class="cat">בית פרטי</span>
+            <h4>וילה ברעננה</h4>
+            <p>התקנת 4 מזגני עילי + מערכת מרכזית</p>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-cat="biz">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="מערכת מיזוג במשרד" />
+          <div class="gallery-overlay">
+            <span class="cat">משרדים</span>
+            <h4>חברת היי-טק תל אביב</h4>
+            <p>מערכת מרכזית ל-12 חדרים</p>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-cat="apt">
+          <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=600&q=80" alt="מזגן בדירה" />
+          <div class="gallery-overlay">
+            <span class="cat">דירה</span>
+            <h4>דירה בגבעתיים</h4>
+            <p>החלפת מזגן ישן + ניקוז מוסתר</p>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-cat="house">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="בית פרטי" />
+          <div class="gallery-overlay">
+            <span class="cat">בית פרטי</span>
+            <h4>קוטג' בכפר סבא</h4>
+            <p>מערכת מיני-מרכזית 4 כיוונים</p>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-cat="biz">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80" alt="חנות" />
+          <div class="gallery-overlay">
+            <span class="cat">עסק</span>
+            <h4>חנות בוטיק רמת גן</h4>
+            <p>מזגן תעשייתי שקט במיוחד</p>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-cat="apt">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=80" alt="סלון" />
+          <div class="gallery-overlay">
+            <span class="cat">דירה</span>
+            <h4>פנטהאוז בהרצליה</h4>
+            <p>מערכת VRF חכמה עם אפליקציה</p>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-cat="biz">
+          <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80" alt="קליניקה" />
+          <div class="gallery-overlay">
+            <span class="cat">עסק</span>
+            <h4>קליניקה רפואית פתח תקווה</h4>
+            <p>מיזוג שקט עם סינון אוויר</p>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal" data-cat="house">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80" alt="בית מודרני" />
+          <div class="gallery-overlay">
+            <span class="cat">בית פרטי</span>
+            <h4>בית במודיעין</h4>
+            <p>החלפת 6 מזגנים — שדרוג לדגם חדש</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">לקוחות מספרים</span>
+        <h2>מה הלקוחות שלנו אומרים</h2>
+        <p>אלפי לקוחות מרוצים ברחבי הארץ — קראו מה הם חוויו אצלנו.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial reveal">
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="quote">התקנתי 3 מזגנים בבית, השירות היה מעולה מתחילת הדרך. אסף הגיע בזמן, הסביר הכל בסבלנות והעבודה הייתה נקייה ומקצועית. ממליץ בחום!</p>
+          <div class="person">
+            <div class="avatar">ר</div>
+            <div class="info">
+              <div class="name">רוני כהן</div>
+              <div class="city">רמת גן</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial reveal">
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="quote">התקשרתי בבוקר, ובאותו היום בערב כבר היה לי מזגן מתוקן. שירות מדהים, מחירים הוגנים והכי חשוב — בלי בלגן. אלה כבר חמש שנים אצלי האנשים למזגנים.</p>
+          <div class="person">
+            <div class="avatar">מ</div>
+            <div class="info">
+              <div class="name">מיכל לוי</div>
+              <div class="city">תל אביב</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial reveal">
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="quote">פנינו אליהם להתקין מערכת מיזוג מרכזית במשרד החדש. תכנון מצוין, ביצוע מקצועי וסיום בזמן. גם אחרי שנתיים הם זמינים לכל שאלה. מקצועיים אמיתיים.</p>
+          <div class="person">
+            <div class="avatar">י</div>
+            <div class="info">
+              <div class="name">יוסי ברגמן</div>
+              <div class="city">הרצליה</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="alt-bg" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">בואו נדבר</span>
+        <h2>מוכנים להזמין שירות?</h2>
+        <p>השאירו פרטים ונחזור אליכם תוך שעה — או התקשרו ישירות, אנחנו פה.</p>
+      </div>
+
+      <div class="contact-wrap reveal">
+        <div class="contact-info">
+          <h3>פרטי התקשרות</h3>
+          <p>מעדיפים לדבר ישירות? כל הפרטים כאן — מענה אישי בלי מענה אוטומטי.</p>
+
+          <ul class="contact-list">
+            <li>
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="label">טלפון לשירות</div>
+                <a href="tel:+972501234567" class="val">050-123-4567</a>
+              </div>
+            </li>
+            <li>
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </div>
+              <div>
+                <div class="label">WhatsApp — מענה מהיר</div>
+                <a href="https://wa.me/972501234567" target="_blank" rel="noopener" class="val">שלחו הודעה עכשיו</a>
+              </div>
+            </li>
+            <li>
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="label">אזור השירות</div>
+                <div class="val">מרכז הארץ והשפלה</div>
+              </div>
+            </li>
+            <li>
+              <div class="ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="label">שעות פעילות</div>
+                <div class="val">א'-ה' 08:00-19:00 · ו' 08:00-13:00</div>
+              </div>
+            </li>
+          </ul>
+
+          <a href="https://wa.me/972501234567" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            <span>צרו קשר ב-WhatsApp</span>
+          </a>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <h3>השאירו פרטים — נחזור אליכם</h3>
+          <p>מענה אישי תוך שעה בשעות הפעילות.</p>
+
+          <div class="form-success" id="formSuccess">
+            ✓ ההודעה נשלחה בהצלחה! נחזור אליכם בהקדם.
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">שם מלא *</label>
+              <input type="text" id="name" name="name" placeholder="ישראל ישראלי" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">טלפון *</label>
+              <input type="tel" id="phone" name="phone" placeholder="050-1234567" required />
+            </div>
+            <div class="form-group full">
+              <label for="service">סוג השירות *</label>
+              <select id="service" name="service" required>
+                <option value="">בחרו סוג שירות</option>
+                <option value="install">התקנת מזגן חדש</option>
+                <option value="repair">תיקון מזגן קיים</option>
+                <option value="maintenance">ניקוי ותחזוקה</option>
+                <option value="central">מערכת מיזוג מרכזית</option>
+                <option value="consult">ייעוץ והערכת מחיר</option>
+                <option value="other">אחר</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="message">הודעה</label>
+              <textarea id="message" name="message" placeholder="ספרו בכמה מילים מה אתם צריכים..."></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary form-submit">
+                <span>שליחה</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="logoGradFooter" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#00b4d8"/>
+                  <stop offset="100%" stop-color="#48cae4"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#logoGradFooter)"/>
+              <path d="M14 22 L50 22 M14 30 L50 30 M14 38 L50 38" stroke="white" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="49" r="4" fill="white" stroke="#0a2540" stroke-width="2"/>
+              <path d="M48 12 L52 16 M52 12 L48 16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="logo-text">
+              <span class="brand">א.ל מזגנים</span>
+              <span class="tagline">התקנה · תיקון · תחזוקה</span>
+            </div>
+          </a>
+          <p>חברת מיזוג אוויר עצמאית עם למעלה מ-15 שנות ניסיון. שירות אישי, מקצועי ומהיר — לבית, למשרד ולעסק.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+            <a href="https://wa.me/972501234567" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.868-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>קישורים מהירים</h5>
+          <ul>
+            <li><a href="#home">דף הבית</a></li>
+            <li><a href="#services">שירותים</a></li>
+            <li><a href="#why">למה אנחנו</a></li>
+            <li><a href="#process">תהליך עבודה</a></li>
+            <li><a href="#gallery">גלריית פרויקטים</a></li>
+            <li><a href="#testimonials">המלצות</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>השירותים שלנו</h5>
+          <ul>
+            <li><a href="#services">התקנת מזגנים</a></li>
+            <li><a href="#services">תיקון ואבחון</a></li>
+            <li><a href="#services">ניקוי ותחזוקה</a></li>
+            <li><a href="#services">מערכות מרכזיות</a></li>
+            <li><a href="#services">שירות שנתי</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>צור קשר</h5>
+          <ul>
+            <li class="with-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+972501234567">050-123-4567</a>
+            </li>
+            <li class="with-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>מרכז הארץ והשפלה</span>
+            </li>
+            <li class="with-ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>א'-ה' 08:00-19:00 · ו' 08:00-13:00</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2025 א.ל מזגנים · כל הזכויות שמורות</div>
+        <div>נבנה באהבה בישראל 🇮🇱</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/972501234567" target="_blank" rel="noopener" class="float-wa" aria-label="צ'אט WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.868-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    // === Sticky Navbar ===
+    const navbar = document.getElementById('navbar');
+    const onScroll = () => {
+      if (window.scrollY > 30) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // === Hamburger ===
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // === Gallery Filter ===
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        galleryItems.forEach(item => {
+          if (filter === 'all' || item.dataset.cat === filter) {
+            item.classList.remove('hide');
+          } else {
+            item.classList.add('hide');
+          }
+        });
+      });
+    });
+
+    // === Reveal on Scroll ===
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // === Contact Form ===
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      if (!name || !phone || !service) {
+        alert('אנא מלאו את כל השדות החובה (שם, טלפון וסוג השירות)');
+        return;
+      }
+      success.classList.add('show');
+      form.reset();
+      setTimeout(() => success.classList.remove('show'), 5000);
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+</body>
+</html>
